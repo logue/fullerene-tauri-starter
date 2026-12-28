@@ -1,0 +1,14 @@
+{
+  "name": "@fullerene-tauri-starter/docs",
+  "private": true,
+  "description": "Documentation site for fullerene-tauri-starter",
+  "type": "module",
+  "scripts": {
+    "build": "rs doc build",
+    "dev": "rs doc",
+    "preview": "rs doc preview"
+  },
+  "devDependencies": {
+    "@rspress/core": "^2.2.1"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    // AI agents skill docs.
+    "**/.agent/**",
+    "**/.agents/**",
+    "**/.claude/**",
+    "**/.cursor/**",
+    "**/.windsurf/**",
+    // Build intermediate artifacts.
+    "**/.cache/**",
+    "**/.data/**",
+    "**/.mf/**",
+    "**/.nitro/**",
+    "**/.nuxt/**",
+    "**/.pnpm/**",
+    "**/.rsdoctor/**",
+    "**/.rstack/**",
+    "**/.wrangler/**",
+    // Test coverage reports.
+    "**/coverage/**",
+    "**/e2e/**",
+    "**/playwright-report/**",
+    "**/reports/**",
+    "**/test-results/**",
+    // Build artifacts.
+    "**/dist/**",
+    "**/storybook-static/**",
+    "**/target/**",
+    // Wrangler
+    "**/worker-configuration.d.ts",
+    // Generated files (lock files, and configs rewritten by scripts/sync-env-config.mjs).
+    "pnpm-lock.yaml",
+    "Cargo.lock",
+    "backend/tauri.conf.json",
+    "backend/gen/**",
+    // Node modules
+    "**/node_modules/**"
+  ],
+  "printWidth": 80,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": true,
+  "trailingComma": "none",
+  "bracketSpacing": true,
+  "bracketSameLine": false,
+  "arrowParens": "avoid",
+  "endOfLine": "lf",
+  "sortPackageJson": true,
+  "sortImports": {
+    "newlinesBetween": true,
+    "internalPattern": ["@/"],
+    "customGroups": [
+      {
+        "groupName": "framework",
+        "elementNamePattern": [
+          "vue",
+          "vue-router",
+          "vue-i18n",
+          "pinia",
+          "pinia-*",
+          "@vue/**",
+          "vite",
+          "vitest",
+          "vitest/**",
+          "@vitejs/**"
+        ]
+      }
+    ],
+    "groups": [
+      "side_effect_style",
+      "builtin",
+      "framework",
+      "external",
+      "internal",
+      ["parent", "sibling", "index"],
+      "type",
+      "unknown"
+    ]
+  }
+}

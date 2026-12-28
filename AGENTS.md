@@ -1,0 +1,77 @@
+# AGENTS.md
+
+Repository-wide rules for AI coding agents. Narrower scope wins on conflict:
+`backend/AGENTS.md`, `.github/instructions/*` > `.github/copilot-instructions.md` > this file.
+
+## Repository
+
+- Monorepo: `frontend/` (Vue 3 + Carbon Web Components, Rstack), `backend/` (Rust 2024 + Tauri v2), `docs/` (Rspress).
+- Package manager: pnpm. Tooling runs through Rstack (`rs`, see below).
+- Keep the repository template-generic; no product-specific logic.
+- `.env` is the source of truth for app name/version; sync with `pnpm --filter frontend sync:env` instead of editing version fields.
+
+## Skills
+
+Load the matching skill before working in an area (registry: `skills-lock.json`).
+
+| Area         | Skills                                                                  |
+| ------------ | ----------------------------------------------------------------------- |
+| Vue          | `vue-best-practices`, `create-adaptable-composable`, `vue-debug-guides` |
+| i18n / Pinia | `vue-i18n-skilld`, `vue-pinia-best-practices`                           |
+| Tests        | `vue-testing-best-practices`                                            |
+| Tauri / Rust | `tauri-v2`, `rust-best-practices`                                       |
+
+- If a skill is missing locally, suggest `pnpm run skills:install` (or `npx skills add <repo> --skill <name>`) and continue.
+- Never commit skill caches (`.agents/`, `.claude/skills/`).
+
+## Commands
+
+| Task                    | Command                                                  |
+| ----------------------- | -------------------------------------------------------- |
+| Frontend dev / build    | `pnpm run dev` / `pnpm run build`                        |
+| Tauri app dev / build   | `pnpm run dev:tauri` / `pnpm run build:tauri`            |
+| Type check (vize, TS 7) | `pnpm run type-check`                                    |
+| Lint and format         | `pnpm run lint` (fixes), `pnpm run check` (reports only) |
+| Tests                   | `pnpm run test`                                          |
+| Docs site               | `pnpm run dev:docs` / `pnpm run build:docs`              |
+| Rust                    | `cargo check`, `cargo clippy`, `cargo test`              |
+
+Before finishing: `pnpm run check`, `pnpm run type-check` and `pnpm run test` must pass, plus `cargo clippy` for Rust changes.
+Lint and format settings live only in the root `.oxlintrc.json` and `.oxfmtrc.json`.
+
+## Documentation Comments (Mandatory)
+
+New or modified symbols need English doc comments:
+
+- TS/JS: JSDoc on functions, constants and classes (`@param`, `@returns`, `@throws`, `@example` as applicable).
+- Rust: Rustdoc on functions, constants and types (`# Arguments`, `# Returns`, `# Errors`, `# Panics`, `# Examples` as applicable).
+
+## Downstream App Specification (Fill This Section)
+
+This is a template. When creating a concrete app, fill this in first and align app-specific work with it.
+
+- App name / domain / target users:
+- Supported platforms and release constraints:
+- Core features and functional requirements:
+- Non-functional requirements (performance, security, accessibility, localization, logging):
+- Out of scope:
+- Naming, API/command conventions, storage and error-handling policy:
+
+## Rstack
+
+Rstack CLI (`rs`) runs Rsbuild, Rstest and Rspress from each package's `rstack.config.ts`.
+
+- Docs: `node_modules/rstack/docs/llms.txt`, or <https://rstack.rs/llms.txt>. Run `rs -h` for CLI help.
+- Import test APIs from `rstack/test` and Rsbuild helpers from `rstack/app`.
+- No Tauri plugin for Rsbuild is needed; the Tauri-related options are commented in `frontend/rstack.config.ts`.
+- `server.port` there and `build.devUrl` in `backend/tauri.conf.json` must match.
+
+## Carbon
+
+The UI uses the official `@carbon/web-components` as custom elements. Do not add `@carbon/vue` or `@carbon/react`.
+
+- Register components in `frontend/src/plugins/carbon.ts`, always through their `index.js`.
+- Pass booleans, numbers and objects with `.prop` (`:open.prop="open"`); strings can be plain attributes.
+- Events are `cds-*` custom events, such as `@cds-modal-closed`. `v-model` works on `cds-textarea` and `cds-text-input`.
+- Icons: import from `@carbon/icons/es/<name>/<size>.js` and render with `<cds-icon>`.
+- Style with Carbon tokens (`var(--cds-*)` or `@carbon/styles/scss/*`), not literal colors or sizes. Shadow DOM internals can only be styled through tokens and `::part()`.

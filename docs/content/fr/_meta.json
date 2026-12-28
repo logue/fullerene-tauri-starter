@@ -1,0 +1,32 @@
+[
+  {
+    "type": "file",
+    "name": "index",
+    "label": "Documentation"
+  },
+  {
+    "type": "file",
+    "name": "build-windows",
+    "label": "Compilation: Windows"
+  },
+  {
+    "type": "file",
+    "name": "build-macos",
+    "label": "Compilation: macOS"
+  },
+  {
+    "type": "file",
+    "name": "build-linux",
+    "label": "Compilation: Linux"
+  },
+  {
+    "type": "file",
+    "name": "build-linux-docker",
+    "label": "Compilation: Linux (Docker)"
+  },
+  {
+    "type": "file",
+    "name": "publishing",
+    "label": "Publication"
+  }
+]

@@ -1,0 +1,23 @@
+packages:
+  - frontend
+  - docs
+
+cargo:
+  enabled: true
+
+# Do not enforce minimum release age for dependencies.
+# Version selection is delegated to package.json constraints.
+minimumReleaseAge: 0
+
+# Install scripts run only for the packages listed here; others are skipped with
+# a warning. The skipped @carbon/* and @ibm/* scripts only send usage data to IBM
+# Telemetry, so nothing in the build depends on them.
+strictDepBuilds: false
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+
+# Agent skills
+permissions:
+  rstack:
+    skills: true

@@ -1,0 +1,32 @@
+[
+  {
+    "type": "file",
+    "name": "index",
+    "label": "文件"
+  },
+  {
+    "type": "file",
+    "name": "build-windows",
+    "label": "建置: Windows"
+  },
+  {
+    "type": "file",
+    "name": "build-macos",
+    "label": "建置: macOS"
+  },
+  {
+    "type": "file",
+    "name": "build-linux",
+    "label": "建置: Linux"
+  },
+  {
+    "type": "file",
+    "name": "build-linux-docker",
+    "label": "建置: Linux（Docker）"
+  },
+  {
+    "type": "file",
+    "name": "publishing",
+    "label": "發布"
+  }
+]
