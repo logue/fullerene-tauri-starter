@@ -1,6 +1,5 @@
 packages:
-  - frontend
-  - docs
+  - app/*
 
 cargo:
   enabled: true

@@ -40,6 +40,6 @@ pnpm run build:tauri:linux-docker-arm64
 
 ## 詳細情報
 
-- [Docker Build Guide](../docs/content/ja/docker-build.md) - Linux/macOSでの使用方法
-- [Docker Build on Windows](../docs/content/ja/docker-build-windows.md) - Windowsでの使用方法
+- [Docker Build Guide](../app/docs/content/ja/build-linux-docker.md) - Linux/macOSでの使用方法
+- [Docker Build on Windows](../app/docs/content/ja/build-windows.md) - Windowsでの使用方法
 - [Build Scripts](../scripts/docker/) - Dockerビルドスクリプト

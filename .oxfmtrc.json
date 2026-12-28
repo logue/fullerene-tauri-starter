@@ -32,8 +32,8 @@
     // Generated files (lock files, and configs rewritten by scripts/sync-env-config.mjs).
     "pnpm-lock.yaml",
     "Cargo.lock",
-    "backend/tauri.conf.json",
-    "backend/gen/**",
+    "crates/app-core/tauri.conf.json",
+    "crates/app-core/gen/**",
     // Node modules
     "**/node_modules/**"
   ],

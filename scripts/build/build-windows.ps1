@@ -39,8 +39,8 @@ if ($LASTEXITCODE -ne 0) {
 if ($args -contains "--clean") {
     Write-Host ""
     Write-Host "[3/6] Cleaning previous build..." -ForegroundColor Yellow
-    Remove-Item -Path "backend\target" -Recurse -Force -ErrorAction SilentlyContinue
-    Remove-Item -Path "frontend\dist" -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item -Path "target" -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item -Path "app\ui\dist" -Recurse -Force -ErrorAction SilentlyContinue
     Write-Host "  Clean completed" -ForegroundColor Green
 } else {
     Write-Host ""
@@ -50,19 +50,19 @@ if ($args -contains "--clean") {
 # フロントエンドビルド
 Write-Host ""
 Write-Host "[4/6] Building frontend..." -ForegroundColor Yellow
-Set-Location frontend
+Set-Location app\ui
 pnpm run build-only
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Error: Frontend build failed" -ForegroundColor Red
-    Set-Location ..
+    Set-Location ..\..
     exit 1
 }
-Set-Location ..
+Set-Location ..\..
 
 # Rustバックエンドビルド（MSVC専用スクリプト使用）
 Write-Host ""
 Write-Host "[5/6] Building Rust backend with MSVC..." -ForegroundColor Yellow
-Set-Location backend
+Set-Location crates\app-core
 
 # jpegxl-srcのパッチ適用とビルド
 .\build-msvc.ps1
@@ -77,19 +77,19 @@ Set-Location ..\..
 # Tauriバンドルの作成
 Write-Host ""
 Write-Host "[6/6] Creating Tauri bundles..." -ForegroundColor Yellow
-Set-Location frontend
+Set-Location app\ui
 pnpm tauri build
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Warning: Bundle creation encountered issues" -ForegroundColor Yellow
 } else {
     Write-Host "  Bundle creation completed" -ForegroundColor Green
 }
-Set-Location ..
+Set-Location ..\..
 
 # ビルド成果物の表示
 Write-Host ""
 Write-Host "=== Build Artifacts ===" -ForegroundColor Cyan
-$bundlePath = "backend\target\release\bundle"
+$bundlePath = "target\release\bundle"
 if (Test-Path $bundlePath) {
     $installers = Get-ChildItem -Path $bundlePath -Recurse -File | `
         Where-Object { $_.Extension -in @('.exe', '.msi', '.nsis') }
@@ -110,4 +110,4 @@ Write-Host ""
 Write-Host "=== Build completed successfully! ===" -ForegroundColor Green
 Write-Host ""
 Write-Host "To run the application:" -ForegroundColor Cyan
-Write-Host "  .\backend\target\release\tauri-vue3-app.exe" -ForegroundColor White
+Write-Host "  .\target\release\tauri-vue3-app.exe" -ForegroundColor White

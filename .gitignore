@@ -25,7 +25,7 @@ test-results/
 
 # Production / Build output
 target/
-backend/gen/schemas/
+crates/app-core/gen/schemas/
 dist/
 
 # Environment

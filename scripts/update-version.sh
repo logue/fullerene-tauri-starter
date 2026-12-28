@@ -24,9 +24,9 @@ fi
 echo "✅ Found version: $VERSION"
 [[ -n "$APP_IDENTIFIER" ]] && echo "✅ Found identifier: $APP_IDENTIFIER"
 
-# Update frontend/package.json
-echo "📝 Updating frontend/package.json..."
-PACKAGE_JSON_PATH="frontend/package.json"
+# Update app/ui/package.json
+echo "📝 Updating app/ui/package.json..."
+PACKAGE_JSON_PATH="app/ui/package.json"
 if [[ -f "$PACKAGE_JSON_PATH" ]]; then
     # Use jq if available, otherwise use sed
     if command -v jq &> /dev/null; then
@@ -36,14 +36,14 @@ if [[ -f "$PACKAGE_JSON_PATH" ]]; then
         sed -i.bak -E "s/\"version\": \"[^\"]+\"/\"version\": \"$VERSION\"/" "$PACKAGE_JSON_PATH"
         rm -f "${PACKAGE_JSON_PATH}.bak"
     fi
-    echo "✓ Updated frontend/package.json to version $VERSION"
+    echo "✓ Updated app/ui/package.json to version $VERSION"
 else
     echo "⚠️  Warning: $PACKAGE_JSON_PATH not found"
 fi
 
-# Update backend/tauri.conf.json
-echo "📝 Updating backend/tauri.conf.json..."
-TAURI_CONF_PATH="backend/tauri.conf.json"
+# Update crates/app-core/tauri.conf.json
+echo "📝 Updating crates/app-core/tauri.conf.json..."
+TAURI_CONF_PATH="crates/app-core/tauri.conf.json"
 if [[ -f "$TAURI_CONF_PATH" ]]; then
     # Use jq if available, otherwise use sed
     if command -v jq &> /dev/null; then
@@ -59,19 +59,19 @@ if [[ -f "$TAURI_CONF_PATH" ]]; then
             rm -f "${TAURI_CONF_PATH}.bak"
         fi
     fi
-    echo "✓ Updated backend/tauri.conf.json to version $VERSION"
-    [[ -n "$APP_IDENTIFIER" ]] && echo "✓ Updated backend/tauri.conf.json identifier to $APP_IDENTIFIER"
+    echo "✓ Updated crates/app-core/tauri.conf.json to version $VERSION"
+    [[ -n "$APP_IDENTIFIER" ]] && echo "✓ Updated crates/app-core/tauri.conf.json identifier to $APP_IDENTIFIER"
 else
     echo "⚠️  Warning: $TAURI_CONF_PATH not found"
 fi
 
-# Update backend/Cargo.toml
-echo "📝 Updating backend/Cargo.toml..."
-CARGO_TOML_PATH="backend/Cargo.toml"
+# Update crates/app-core/Cargo.toml
+echo "📝 Updating crates/app-core/Cargo.toml..."
+CARGO_TOML_PATH="crates/app-core/Cargo.toml"
 if [[ -f "$CARGO_TOML_PATH" ]]; then
     sed -i.bak -E "s/^version = \"[^\"]+\"/version = \"$VERSION\"/" "$CARGO_TOML_PATH"
     rm -f "${CARGO_TOML_PATH}.bak"
-    echo "✓ Updated backend/Cargo.toml to version $VERSION"
+    echo "✓ Updated crates/app-core/Cargo.toml to version $VERSION"
 else
     echo "⚠️  Warning: $CARGO_TOML_PATH not found"
 fi

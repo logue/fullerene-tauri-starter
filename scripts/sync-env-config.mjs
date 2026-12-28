@@ -70,7 +70,7 @@ const writeJson = (relativePath, data) => {
  * @returns {void}
  */
 const syncCargoVersion = version => {
-  const cargoPath = path.join(projectRoot, 'backend/Cargo.toml');
+  const cargoPath = path.join(projectRoot, 'crates/app-core/Cargo.toml');
   const current = readFileSync(cargoPath, 'utf-8');
   const updated = current.replace(/^version = ".*"/m, `version = "${version}"`);
   writeFileSync(cargoPath, updated, 'utf-8');
@@ -93,13 +93,16 @@ const main = () => {
     'A modern desktop application built with Tauri v2 and Vue 3';
 
   const frontendPackage = JSON.parse(
-    readFileSync(path.join(projectRoot, 'frontend/package.json'), 'utf-8')
+    readFileSync(path.join(projectRoot, 'app/ui/package.json'), 'utf-8')
   );
   frontendPackage.version = version;
-  writeJson('frontend/package.json', frontendPackage);
+  writeJson('app/ui/package.json', frontendPackage);
 
   const tauriConfig = JSON.parse(
-    readFileSync(path.join(projectRoot, 'backend/tauri.conf.json'), 'utf-8')
+    readFileSync(
+      path.join(projectRoot, 'crates/app-core/tauri.conf.json'),
+      'utf-8'
+    )
   );
   tauriConfig.version = version;
   tauriConfig.identifier = identifier;
@@ -124,7 +127,7 @@ const main = () => {
     }
   }
 
-  writeJson('backend/tauri.conf.json', tauriConfig);
+  writeJson('crates/app-core/tauri.conf.json', tauriConfig);
 
   syncCargoVersion(version);
 
