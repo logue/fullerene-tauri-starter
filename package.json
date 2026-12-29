@@ -50,15 +50,15 @@
   },
   "devDependencies": {
     "npm-run-all2": "^9.1.0",
-    "oxfmt": "^0.84.0",
-    "oxlint": "^1.99.0",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
     "oxlint-tsgolint": "^7.1.2000",
-    "rimraf": "^6.1.6",
+    "rimraf": "^6.1.7",
     "rstack": "^0.10.3",
     "typescript": "^7.1.2"
   },
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.31.0"
 }
