@@ -90,7 +90,7 @@ notification.error(t('message.failed'));
 
 ## pnpm Scoping
 
-Run frontend-only commands with `pnpm --filter ui <cmd>`. Never run `pnpm` at repo root for frontend-specific tasks.
+Run frontend-only commands with `pnpm --filter tauri-ui <cmd>`. Never run `pnpm` at repo root for frontend-specific tasks.
 
 ## Path Aliases
 

@@ -33,7 +33,7 @@ pnpm run test
 
 # Tauri builds
 pnpm run build:tauri                     # current platform
-pnpm --filter ui build:tauri:mac   # macOS Universal binary (Apple Silicon + Intel)
+pnpm --filter tauri-ui build:tauri:mac   # macOS Universal binary (Apple Silicon + Intel)
 ./scripts/docker/docker-build.sh x64    # Linux via Docker (see app/docs/content/en/build-linux-docker.md)
 pnpm run package:chocolatey              # Windows .nuspec
 pnpm run package:homebrew               # macOS .rb formula
@@ -100,7 +100,7 @@ const result = await invoke<string>('my_command', { param: 'value' });
 - `ConfigStore` — theme + locale (persisted via `pinia-plugin-persistedstate`)
 - `GlobalStore` — transient UI state (loading, progress, messages)
 
-**pnpm scoping**: Always `pnpm --filter ui <cmd>` for frontend-only operations.
+**pnpm scoping**: Always `pnpm --filter tauri-ui <cmd>` for frontend-only operations.
 
 ## Key Files
 

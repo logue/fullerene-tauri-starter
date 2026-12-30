@@ -8,7 +8,7 @@ Repository-wide rules for AI coding agents. Narrower scope wins on conflict:
 - Monorepo: `app/ui/` (Vue 3 + Carbon Web Components, Rstack), `crates/app-core/` (Rust 2024 + Tauri v2), `app/docs/` (Rspress).
 - Package manager: pnpm. Tooling runs through Rstack (`rs`, see below).
 - Keep the repository template-generic; no product-specific logic.
-- `.env` is the source of truth for app name/version; sync with `pnpm --filter ui sync:env` instead of editing version fields.
+- `.env` is the source of truth for app name/version; sync with `pnpm --filter tauri-ui sync:env` instead of editing version fields.
 
 ## Skills
 

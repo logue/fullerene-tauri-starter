@@ -1,5 +1,5 @@
 {
-  "name": "@fullerene-tauri-starter/docs",
+  "name": "@c60/tauri-docs",
   "private": true,
   "description": "Documentation site for fullerene-tauri-starter",
   "type": "module",
