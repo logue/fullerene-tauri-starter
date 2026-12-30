@@ -1,7 +1,7 @@
 import { config } from '@vue/test-utils';
+import { afterEach } from 'rstack/test';
 
 import { clearMocks } from '@tauri-apps/api/mocks';
-import { afterEach } from 'rstack/test';
 
 import '@/plugins/carbon';
 import { i18n } from '@/plugins/i18n';

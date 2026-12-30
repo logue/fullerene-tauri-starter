@@ -3,10 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** Project root directory. */
-const projectRoot = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '..'
-);
+const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /**
  * Parse .env style content while preserving values that include spaces.
@@ -89,8 +86,7 @@ const main = () => {
   const appName = env.PUBLIC_APP_NAME ?? 'Tauri Vue3 App';
   const summary = env.APP_SUMMARY ?? 'Modern desktop application template';
   const description =
-    env.APP_DESCRIPTION ??
-    'A modern desktop application built with Tauri v2 and Vue 3';
+    env.APP_DESCRIPTION ?? 'A modern desktop application built with Tauri v2 and Vue 3';
 
   const frontendPackage = JSON.parse(
     readFileSync(path.join(projectRoot, 'app/ui/package.json'), 'utf-8')
@@ -99,30 +95,21 @@ const main = () => {
   writeJson('app/ui/package.json', frontendPackage);
 
   const tauriConfig = JSON.parse(
-    readFileSync(
-      path.join(projectRoot, 'crates/app-core/tauri.conf.json'),
-      'utf-8'
-    )
+    readFileSync(path.join(projectRoot, 'crates/app-core/tauri.conf.json'), 'utf-8')
   );
   tauriConfig.version = version;
   tauriConfig.identifier = identifier;
   tauriConfig.productName = appName;
   tauriConfig.mainBinaryName = appName;
 
-  if (
-    Array.isArray(tauriConfig?.app?.windows) &&
-    tauriConfig.app.windows.length > 0
-  ) {
+  if (Array.isArray(tauriConfig?.app?.windows) && tauriConfig.app.windows.length > 0) {
     tauriConfig.app.windows[0].title = appName;
   }
 
   if (tauriConfig?.bundle) {
     tauriConfig.bundle.shortDescription = summary;
     tauriConfig.bundle.longDescription = description;
-    if (
-      typeof tauriConfig.bundle.publisher !== 'string' ||
-      !tauriConfig.bundle.publisher.trim()
-    ) {
+    if (typeof tauriConfig.bundle.publisher !== 'string' || !tauriConfig.bundle.publisher.trim()) {
       tauriConfig.bundle.publisher = env.AUTHOR_NAME ?? 'Your Name';
     }
   }

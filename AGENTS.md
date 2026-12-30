@@ -8,7 +8,7 @@ Repository-wide rules for AI coding agents. Narrower scope wins on conflict:
 - Monorepo: `app/ui/` (Vue 3 + Carbon Web Components, Rstack), `crates/app-core/` (Rust 2024 + Tauri v2), `app/docs/` (Rspress).
 - Package manager: pnpm. Tooling runs through Rstack (`rs`, see below).
 - Keep the repository template-generic; no product-specific logic.
-- `.env` is the source of truth for app name/version; sync with `pnpm --filter ui sync:env` instead of editing version fields.
+- `.env` is the source of truth for app name/version; sync with `pnpm --filter tauri-ui sync:env` instead of editing version fields.
 
 ## Skills
 
@@ -37,7 +37,7 @@ Load the matching skill before working in an area (registry: `skills-lock.json`)
 | Rust                    | `cargo check`, `cargo clippy`, `cargo test`              |
 
 Before finishing: `pnpm run check`, `pnpm run type-check` and `pnpm run test` must pass, plus `cargo clippy` for Rust changes.
-Lint and format settings live only in the root `.oxlintrc.json` and `.oxfmtrc.json`.
+Lint and format settings live only in the root `oxc.config.ts`. When running `oxlint` or `oxfmt` directly, always pass `-c oxc.config.ts`; without it they use their defaults.
 
 ## Documentation Comments (Mandatory)
 

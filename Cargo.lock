@@ -346,6 +346,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "c60-tauri-app"
+version = "0.0.0"
+dependencies = [
+ "cocoa",
+ "core-foundation",
+ "core-graphics",
+ "jiff",
+ "objc",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-fs",
+ "tauri-plugin-log",
+ "tauri-plugin-notification",
+ "tauri-plugin-opener",
+ "tauri-plugin-os",
+ "thiserror 2.0.24",
+]
+
+[[package]]
 name = "cairo-rs"
 version = "0.22.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3691,28 +3713,6 @@ dependencies = [
  "urlpattern",
  "uuid",
  "walkdir",
-]
-
-[[package]]
-name = "tauri-vue3-app"
-version = "0.0.0"
-dependencies = [
- "cocoa",
- "core-foundation",
- "core-graphics",
- "jiff",
- "objc",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-fs",
- "tauri-plugin-log",
- "tauri-plugin-notification",
- "tauri-plugin-opener",
- "tauri-plugin-os",
- "thiserror 2.0.24",
 ]
 
 [[package]]

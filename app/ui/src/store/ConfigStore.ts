@@ -1,36 +1,29 @@
 import { defineStore } from 'pinia';
 import { computed, type Ref, ref, watch } from 'vue';
 
-import { i18n } from '@/plugins/i18n';
-
-/** BCP 47 tags for locale keys that are not valid tags themselves. */
-const HTML_LANG: Record<string, string> = {
-  zhHans: 'zh-Hans',
-  zhHant: 'zh-Hant'
-};
+import { i18n, resolveLocale } from '@/plugins/i18n';
 
 /** Config Store (saved in localStorage) */
 const useConfigStore = defineStore(
   'config',
   () => {
     /** Dark Theme mode */
-    const theme: Ref<boolean> = ref(
-      window.matchMedia('(prefers-color-scheme: dark)').matches
-    );
+    const theme: Ref<boolean> = ref(window.matchMedia('(prefers-color-scheme: dark)').matches);
 
     /** Current locale, shared with vue-i18n. */
     const locale: Ref<string> = ref(i18n.global.locale.value);
 
     /** Carbon theme class for the root element. */
-    const themeClass = computed(() =>
-      theme.value ? 'cds--g100' : 'cds--white'
-    );
+    const themeClass = computed(() => (theme.value ? 'cds--g100' : 'cds--white'));
 
     watch(
       locale,
       value => {
-        i18n.global.locale.value = value as typeof i18n.global.locale.value;
-        document.documentElement.lang = HTML_LANG[value] ?? value;
+        // A saved locale may no longer be supported.
+        const supported = resolveLocale(value);
+        locale.value = supported;
+        i18n.global.locale.value = supported;
+        document.documentElement.lang = supported;
       },
       { immediate: true }
     );

@@ -30,9 +30,9 @@ const { t } = useI18n();
 </template>
 ```
 
-## i18n — All 6 Locales Required
+## i18n — Both Locales Required
 
-Every UI string must exist for **all 6 locales** (`en`, `ja`, `fr`, `ko`, `zhHans`, `zhHant`), in the component's `<i18n>` block or `app/ui/src/locales/*.yaml`. Never hard-code display text.
+Every UI string must exist for **both locales** (`en`, `ja`), in the component's `<i18n>` block or `app/ui/src/locales/*.yaml`. Never hard-code display text.
 
 ```typescript
 // In component
@@ -40,7 +40,7 @@ const { t } = useI18n();
 t('mySection.myKey');
 ```
 
-Add the keys for all 6 locales before committing.
+Add the keys for both locales before committing.
 
 ## Tauri API Calls
 
@@ -90,7 +90,7 @@ notification.error(t('message.failed'));
 
 ## pnpm Scoping
 
-Run frontend-only commands with `pnpm --filter ui <cmd>`. Never run `pnpm` at repo root for frontend-specific tasks.
+Run frontend-only commands with `pnpm --filter tauri-ui <cmd>`. Never run `pnpm` at repo root for frontend-specific tasks.
 
 ## Path Aliases
 

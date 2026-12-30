@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# vcpkg setup script for macOS/Linux
-# Edit this script to define your own static-link libraries via vcpkg
+# Installs the C/C++ libraries listed in vcpkg/packages.txt (macOS/Linux).
+#
+# Usage: ./setup-vcpkg.sh [triplet]
 
 set -e
 
@@ -11,8 +12,23 @@ YELLOW='\033[1;33m'
 CYAN='\033[0;36m'
 NC='\033[0m' # No Color
 
-# Default values
-VCPKG_ROOT="${VCPKG_ROOT:-}"
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+
+# Ports to install, without comments and blank lines
+PACKAGES=()
+while read -r PACKAGE || [ -n "$PACKAGE" ]; do
+    PACKAGE="${PACKAGE%%#*}"
+    PACKAGE="${PACKAGE//[[:space:]]/}"
+    [ -n "$PACKAGE" ] && PACKAGES+=("$PACKAGE")
+done < "$PROJECT_ROOT/vcpkg/packages.txt"
+
+if [ "${#PACKAGES[@]}" -eq 0 ]; then
+    echo -e "${GREEN}No libraries are listed in vcpkg/packages.txt; nothing to install.${NC}"
+    exit 0
+fi
+
+# Default values (GitHub Actions runners provide VCPKG_INSTALLATION_ROOT)
+VCPKG_ROOT="${VCPKG_ROOT:-${VCPKG_INSTALLATION_ROOT:-}}"
 TRIPLET="${1:-}"
 
 # Detect OS and architecture for triplet
@@ -42,7 +58,7 @@ if [ -z "$TRIPLET" ]; then
     esac
 fi
 
-echo -e "${CYAN}=== vcpkg Static Link Setup Template ===${NC}"
+echo -e "${CYAN}=== vcpkg Setup ===${NC}"
 echo ""
 
 # Check if vcpkg is installed
@@ -68,17 +84,21 @@ echo -e "${GREEN}Found vcpkg at: $VCPKG_EXE${NC}"
 echo -e "${GREEN}Using triplet: $TRIPLET${NC}"
 echo ""
 
-echo -e "${GREEN}This script is a template for static-link setup via vcpkg.${NC}"
-echo -e "${GREEN}Update the install target(s) in this script to use any library you need.${NC}"
-echo ""
-echo -e "${CYAN}Example:${NC}"
-echo -e "${CYAN}  $VCPKG_EXE install <package>:$TRIPLET${NC}"
-echo -e "${CYAN}  $VCPKG_EXE install libpng:$TRIPLET${NC}"
+# The `vcpkg` crate reads only $VCPKG_ROOT/installed, so use classic mode.
+"$VCPKG_EXE" install --classic \
+    --vcpkg-root="$VCPKG_ROOT" \
+    --triplet="$TRIPLET" \
+    --overlay-triplets="$PROJECT_ROOT/vcpkg/triplets" \
+    "${PACKAGES[@]}"
 
-echo -e "${CYAN}=== Setup Complete ===${NC}"
-echo -e "${GREEN}You can now build the project with:${NC}"
-echo -e "${GREEN}  cargo build --release${NC}"
+# Pass the settings on to later steps in GitHub Actions
+if [ -n "${GITHUB_ENV:-}" ]; then
+    echo "VCPKG_ROOT=$VCPKG_ROOT" >> "$GITHUB_ENV"
+    echo "VCPKGRS_TRIPLET=$TRIPLET" >> "$GITHUB_ENV"
+fi
+
 echo ""
-echo -e "${YELLOW}Note: Make sure VCPKG_ROOT environment variable is set in your shell${NC}"
-echo -e "${YELLOW}Add this to ~/.bashrc or ~/.zshrc:${NC}"
+echo -e "${CYAN}=== Setup Complete ===${NC}"
+echo -e "${YELLOW}Set these variables in the shell that builds the app:${NC}"
 echo -e "${YELLOW}  export VCPKG_ROOT=$VCPKG_ROOT${NC}"
+echo -e "${YELLOW}  export VCPKGRS_TRIPLET=$TRIPLET${NC}"

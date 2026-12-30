@@ -50,11 +50,11 @@ cd /workspace
 # 初回またはpackage.json変更時のみインストールが必要
 if [ ! -d "app/ui/node_modules/.pnpm" ]; then
     echo "  初回インストール中..."
-    pnpm install --filter ui --frozen-lockfile --ignore-scripts
+    pnpm install --filter tauri-ui --frozen-lockfile --ignore-scripts
 else
     echo "  既存のnode_modulesを使用（必要に応じて更新）"
-    pnpm install --filter ui --frozen-lockfile --ignore-scripts --offline 2>/dev/null || \
-    pnpm install --filter ui --frozen-lockfile --ignore-scripts
+    pnpm install --filter tauri-ui --frozen-lockfile --ignore-scripts --offline 2>/dev/null || \
+    pnpm install --filter tauri-ui --frozen-lockfile --ignore-scripts
 fi
 cd app/ui
 

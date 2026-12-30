@@ -129,7 +129,7 @@ pnpm --version
 
 ## ステップ 6: vcpkgのセットアップと依存関係のインストール
 
-このプロジェクトではvcpkgを使ってC/C++ライブラリを静的リンクします。必要なライブラリは `crates/app-core/setup-vcpkg.sh` を編集して定義してください。
+C/C++ライブラリを使う場合だけ必要です。`vcpkg/packages.txt` に何も書かれていなければ、このステップは飛ばせます。
 
 ### vcpkg前提パッケージのインストール
 
@@ -156,30 +156,21 @@ source ~/.bashrc
 
 ### 依存関係のインストール
 
-自動インストールスクリプトを使用（推奨）:
+必要なライブラリを `vcpkg/packages.txt` に1行に1つずつ書き、スクリプトを実行します：
 
 ```bash
 cd ~/path/to/tauri-carbon-starter/crates/app-core
 ./setup-vcpkg.sh
 ```
 
-または手動でインストール：
+トリプレットは実行中の環境に合わせて選ばれます。別のものを使う場合は引数で指定します（例: `./setup-vcpkg.sh arm64-linux`）。
 
-```bash
-cd ~/vcpkg
-
-# x64 Linux の例
-./vcpkg install <package>:x64-linux
-
-# ARM64 Linux の例
-./vcpkg install <package>:arm64-linux
-```
-
-インストールされるライブラリは `crates/app-core/setup-vcpkg.sh` の定義内容に依存します。
+ライブラリは `$VCPKG_ROOT/installed` に入ります。Rustからは [`vcpkg`](https://crates.io/crates/vcpkg) クレートを使う `*-sys` クレートや `build.rs` が参照します。ビルドするシェルで、スクリプトが最後に表示する環境変数を設定してください。
 
 ### インストール確認
 
 ```bash
+cd "$VCPKG_ROOT"
 ./vcpkg list
 ```
 

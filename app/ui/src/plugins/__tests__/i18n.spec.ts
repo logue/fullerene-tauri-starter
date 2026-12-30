@@ -6,10 +6,10 @@ describe('resolveLocale', () => {
   it.each([
     ['en-US', 'en'],
     ['ja', 'ja'],
-    ['zh-CN', 'zhHans'],
-    ['zh-Hans-SG', 'zhHans'],
-    ['zh-TW', 'zhHant'],
-    ['zh-Hant-HK', 'zhHant']
+    ['ja-JP', 'ja'],
+    ['fr-FR', 'en'],
+    ['zh-CN', 'en'],
+    ['', 'en']
   ])('maps %s to %s', (language, expected) => {
     expect(resolveLocale(language)).toBe(expected);
   });

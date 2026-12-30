@@ -9,14 +9,7 @@ import { useNotification } from '@/composables/useNotification';
 import { useGlobalStore } from '@/store';
 
 /** Keys of `main.features` shown in the feature list. */
-const FEATURES = [
-  'vue3',
-  'typescript',
-  'carbon',
-  'pinia',
-  'i18n',
-  'rstack'
-] as const;
+const FEATURES = ['vue3', 'typescript', 'carbon', 'pinia', 'i18n', 'rstack'] as const;
 
 /** Keys of `main.quickstart` shown in the quick start list. */
 const STEPS = ['step1', 'step2', 'step3', 'step4', 'step5'] as const;
@@ -76,8 +69,8 @@ void loadVersion();
 
       <cds-textarea
         v-model="inputText"
-        :label="t('main.input.label')"
         :placeholder="t('main.input.placeholder')"
+        :label="t('main.input.label')"
         :rows.prop="4"
       />
       <cds-button @click="handleProcess">
@@ -85,10 +78,10 @@ void loadVersion();
         <cds-icon slot="icon" :icon.prop="Send16" />
       </cds-button>
       <cds-textarea
+        :value.prop="outputText"
         readonly
         :label="t('main.output.label')"
         :rows.prop="4"
-        :value.prop="outputText"
       />
     </cds-tile>
 
@@ -180,142 +173,6 @@ ja:
       step3: '3. ロジック用の composables を作成'
       step4: '4. 状態管理用の store を追加'
       step5: '5. i18n 翻訳を更新'
-
-fr:
-  main:
-    title: 'Application Exemple'
-    version: 'Version'
-    separator: ' : '
-    description: "Ceci est une application modèle construite avec Tauri v2 et Vue 3. Remplacez ce contenu par votre propre logique d'application."
-    input:
-      label: "Texte d'entrée"
-      placeholder: 'Entrez du texte à répéter...'
-    output:
-      label: 'Sortie'
-    button:
-      process: 'Traiter'
-    message:
-      success: 'Traité avec succès'
-    error:
-      prefix: 'Erreur'
-      empty_input: 'Veuillez entrer du texte'
-    features:
-      title: 'Fonctionnalités'
-      vue3: 'API de composition Vue 3'
-      typescript: 'Support TypeScript'
-      carbon: 'Carbon Design System'
-      pinia: "Gestion d'état Pinia"
-      i18n: 'Multi-langue Vue I18n'
-      rstack: 'Construction rapide Rstack'
-    quickstart:
-      title: 'Démarrage rapide'
-      step1: '1. Personnaliser MainContent.vue'
-      step2: '2. Ajouter des commandes Tauri dans command.rs'
-      step3: '3. Créer des composables pour votre logique'
-      step4: "4. Ajouter des stores pour la gestion d'état"
-      step5: '5. Mettre à jour les traductions i18n'
-
-ko:
-  main:
-    title: '샘플 애플리케이션'
-    version: '버전'
-    separator: ': '
-    description: 'Tauri v2와 Vue 3으로 구축된 템플릿 애플리케이션입니다. 이 콘텐츠를 자신의 애플리케이션 로직으로 교체하세요.'
-    input:
-      label: '입력 텍스트'
-      placeholder: '에코할 텍스트를 입력하세요...'
-    output:
-      label: '출력'
-    button:
-      process: '처리'
-    message:
-      success: '성공적으로 처리되었습니다'
-    error:
-      prefix: '오류'
-      empty_input: '텍스트를 입력하세요'
-    features:
-      title: '기능'
-      vue3: 'Vue 3 Composition API'
-      typescript: 'TypeScript 지원'
-      carbon: 'Carbon Design System'
-      pinia: 'Pinia 상태 관리'
-      i18n: 'Vue I18n 다국어'
-      rstack: 'Rstack 빠른 빌드'
-    quickstart:
-      title: '빠른 시작'
-      step1: '1. MainContent.vue 커스터마이징'
-      step2: '2. command.rs에 Tauri 명령 추가'
-      step3: '3. 로직용 composables 생성'
-      step4: '4. 상태 관리용 stores 추가'
-      step5: '5. i18n 번역 업데이트'
-
-zhHans:
-  main:
-    title: '示例应用程序'
-    version: '版本'
-    description: '这是使用 Tauri v2 和 Vue 3 构建的模板应用程序。请将此内容替换为您自己的应用程序逻辑。'
-    separator: '： '
-    input:
-      label: '输入文本'
-      placeholder: '输入要回显的文本...'
-    output:
-      label: '输出'
-    button:
-      process: '处理'
-    message:
-      success: '处理成功'
-    error:
-      prefix: '错误'
-      empty_input: '请输入文本'
-    features:
-      title: '功能'
-      vue3: 'Vue 3 组合式 API'
-      typescript: 'TypeScript 支持'
-      carbon: 'Carbon Design System'
-      pinia: 'Pinia 状态管理'
-      i18n: 'Vue I18n 多语言'
-      rstack: 'Rstack 快速构建'
-    quickstart:
-      title: '快速开始'
-      step1: '1. 自定义 MainContent.vue'
-      step2: '2. 在 command.rs 中添加 Tauri 命令'
-      step3: '3. 为您的逻辑创建 composables'
-      step4: '4. 添加用于状态管理的 stores'
-      step5: '5. 更新 i18n 翻译'
-
-zhHant:
-  main:
-    title: '範例應用程式'
-    separator: '： '
-    version: '版本'
-    description: '這是使用 Tauri v2 和 Vue 3 構建的模板應用程式。請將此內容替換為您自己的應用程式邏輯。'
-    input:
-      label: '輸入文字'
-      placeholder: '輸入要回顯的文字...'
-    output:
-      label: '輸出'
-    button:
-      process: '處理'
-    message:
-      success: '處理成功'
-    error:
-      prefix: '錯誤'
-      empty_input: '請輸入文字'
-    features:
-      title: '功能'
-      vue3: 'Vue 3 組合式 API'
-      typescript: 'TypeScript 支援'
-      carbon: 'Carbon Design System'
-      pinia: 'Pinia 狀態管理'
-      i18n: 'Vue I18n 多語言'
-      rstack: 'Rstack 快速構建'
-    quickstart:
-      title: '快速開始'
-      step1: '1. 自訂 MainContent.vue'
-      step2: '2. 在 command.rs 中新增 Tauri 命令'
-      step3: '3. 為您的邏輯建立 composables'
-      step4: '4. 新增用於狀態管理的 stores'
-      step5: '5. 更新 i18n 翻譯'
 </i18n>
 
 <style lang="scss" scoped>

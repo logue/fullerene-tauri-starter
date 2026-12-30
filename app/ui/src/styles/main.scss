@@ -21,8 +21,7 @@
 
 // IBM Plex Sans has no CJK glyphs, so these come from the operating system.
 $font-family:
-  'IBM Plex Sans', system-ui, 'Hiragino Sans', 'Yu Gothic UI',
-  'Noto Sans CJK JP', sans-serif;
+  'IBM Plex Sans', system-ui, 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif;
 
 @include type.default-type;
 
@@ -41,8 +40,8 @@ $font-family:
 
 body {
   background-color: theme.$background;
-  color: theme.$text-primary;
   font-family: $font-family;
+  color: theme.$text-primary;
   scrollbar-color: theme.$border-strong theme.$layer;
   scrollbar-width: thin;
 }

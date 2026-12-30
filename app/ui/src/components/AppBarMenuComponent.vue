@@ -26,10 +26,7 @@ const settingsOpen = ref(false);
 <template>
   <div class="actions">
     <!-- About -->
-    <cds-header-global-action
-      :tooltip-text="t('about')"
-      @click="aboutOpen = true"
-    >
+    <cds-header-global-action :tooltip-text="t('about')" @click="aboutOpen = true">
       <cds-icon slot="icon" :icon.prop="Information20" :size.prop="20" />
     </cds-header-global-action>
     <!-- Locale Menu -->
@@ -39,11 +36,7 @@ const settingsOpen = ref(false);
       :tooltip-text="t('toggle_dark_mode_btn')"
       @click="configStore.toggleTheme()"
     >
-      <cds-icon
-        slot="icon"
-        :icon.prop="configStore.theme ? Light20 : Asleep20"
-        :size.prop="20"
-      />
+      <cds-icon slot="icon" :icon.prop="configStore.theme ? Light20 : Asleep20" :size.prop="20" />
     </cds-header-global-action>
     <!-- Settings -->
     <cds-header-global-action
@@ -67,26 +60,10 @@ en:
   about: About this application
   settings: Settings
   toggle_dark_mode_btn: Toggle Dark Mode
-fr:
-  about: À propos de cette application
-  settings: Paramètres
-  toggle_dark_mode_btn: Basculer en mode sombre
 ja:
   about: このアプリケーションについて
   settings: 設定
   toggle_dark_mode_btn: ダークモード切り替え
-ko:
-  about: 이 애플리케이션에 대하여
-  settings: 설정
-  toggle_dark_mode_btn: 다크 모드 전환
-zhHant:
-  about: 關於這個應用程式
-  settings: 設定
-  toggle_dark_mode_btn: 切換深色模式
-zhHans:
-  about: 关于这个应用程序
-  settings: 设置
-  toggle_dark_mode_btn: 切换深色模式
 </i18n>
 
 <style lang="scss" scoped>

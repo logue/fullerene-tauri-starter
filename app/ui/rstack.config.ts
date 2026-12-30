@@ -1,21 +1,20 @@
 import { fileURLToPath } from 'node:url';
 
-import vueI18n from '@intlify/unplugin-vue-i18n/webpack';
 import { pluginSass } from '@rsbuild/plugin-sass';
 import { pluginTypeCheck } from '@rsbuild/plugin-type-check';
 import { pluginVue } from '@rsbuild/plugin-vue';
 import { RsdoctorRspackPlugin } from '@rsdoctor/core';
-import { pluginVueDevTools } from '@vue-devtools-rstack/rsbuild';
 import { define } from 'rstack';
 import { loadEnv } from 'rstack/app';
+
+import vueI18n from '@intlify/unplugin-vue-i18n/webpack';
+import { pluginVueDevTools } from '@vue-devtools-rstack/rsbuild';
 
 /** Repository root, where the shared `.env` lives. */
 const envRoot = fileURLToPath(new URL('../..', import.meta.url));
 
 /** Locale files compiled ahead of time by vue-i18n. */
-const localeFiles = fileURLToPath(
-  new URL('./src/locales/**/*.yaml', import.meta.url)
-);
+const localeFiles = fileURLToPath(new URL('./src/locales/**/*.yaml', import.meta.url));
 
 /**
  * Application build (Rsbuild).
@@ -98,8 +97,7 @@ define.app(({ envMode }) => {
       rspack: {
         plugins: [
           vueI18n({ include: [localeFiles] }),
-          envMode === 'analyze' &&
-            new RsdoctorRspackPlugin({ output: { reportDir: '.rstack/' } })
+          envMode === 'analyze' && new RsdoctorRspackPlugin({ output: { reportDir: '.rstack/' } })
         ].filter(Boolean)
       }
     }

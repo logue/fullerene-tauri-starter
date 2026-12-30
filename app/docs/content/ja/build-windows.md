@@ -244,6 +244,8 @@ WindowsからDockerを使用してLinux向けパッケージ（.deb、.rpm）を
 
 ## 8. vcpkgのセットアップ
 
+C/C++ライブラリを使う場合だけ必要です。`vcpkg/packages.txt` に何も書かれていなければ、手順8と9は飛ばせます。
+
 1. vcpkgリポジトリをクローンします：
 
    ```powershell
@@ -268,45 +270,25 @@ WindowsからDockerを使用してLinux向けパッケージ（.deb、.rpm）を
 
 ## 9. 依存ライブラリのインストール
 
-### リリース用トリプレットの作成
-
-vcpkgのデフォルトトリプレットはデバッグシンボルを含むため、Rustのリリースビルドでリンクエラーが発生します。カスタムトリプレットを作成します：
-
-```powershell
-@"
-set(VCPKG_TARGET_ARCHITECTURE x64)
-set(VCPKG_CRT_LINKAGE static)
-set(VCPKG_LIBRARY_LINKAGE static)
-set(VCPKG_BUILD_TYPE release)
-"@ | Out-File -Encoding utf8 C:\vcpkg\triplets\x64-windows-static-release.cmake
-```
-
-### 依存ライブラリのインストール
-
-> **注記:** `crates/app-core/setup-vcpkg.ps1` は静的リンク設定用のテンプレートです。必要なライブラリをリンクできるよう、スクリプト内のインストール対象を編集してください。
-
-自動インストールスクリプトを使用（推奨）:
+必要なライブラリを `vcpkg/packages.txt` に1行に1つずつ書き、スクリプトを実行します：
 
 ```powershell
 cd tauri-carbon-starter\crates\app-core
 .\setup-vcpkg.ps1
 ```
 
-または手動でインストール：
+トリプレットは `x64-windows-static-release` です。vcpkgのデフォルトトリプレットはデバッグ版も含み、Rustのリリースビルドでリンクエラーが発生するため、リリース版だけを作るトリプレットを `vcpkg/triplets/` に用意しています。
+
+スクリプトは、実行したPowerShellセッションに `VCPKG_ROOT` と `VCPKGRS_TRIPLET` を設定します。別のセッションでビルドする場合は、先に設定してください：
 
 ```powershell
-cd C:\vcpkg
-
-# x64-windows-static-release tripletでのインストール例（リリース専用）
-.\vcpkg install <package>:x64-windows-static-release
+$env:VCPKGRS_TRIPLET = "x64-windows-static-release"
 ```
-
-インストールされるライブラリは `crates/app-core/setup-vcpkg.ps1` の定義内容に依存します。
 
 インストール確認:
 
 ```powershell
-.\vcpkg list | Select-String "jxl|webp|openjpeg|jpeg|lcms"
+& "$env:VCPKG_ROOT\vcpkg.exe" list
 ```
 
 ## 10. アプリケーションのビルド
@@ -351,24 +333,9 @@ rustup target add aarch64-pc-windows-msvc
 
 ### 2. Arm64用vcpkg依存関係のインストール
 
-リリース用トリプレットの作成（まだの場合）:
-
 ```powershell
-@"
-set(VCPKG_TARGET_ARCHITECTURE arm64)
-set(VCPKG_CRT_LINKAGE static)
-set(VCPKG_LIBRARY_LINKAGE static)
-set(VCPKG_BUILD_TYPE release)
-"@ | Out-File -Encoding utf8 C:\vcpkg\triplets\arm64-windows-static-release.cmake
-```
-
-依存関係をインストール:
-
-```powershell
-cd C:\vcpkg
-
-# arm64-windows-static-release tripletでのインストール例
-.\vcpkg install <package>:arm64-windows-static-release
+cd crates\app-core
+.\setup-vcpkg.ps1 -Triplet arm64-windows-static-release
 ```
 
 ### 3. Arm64向けビルド

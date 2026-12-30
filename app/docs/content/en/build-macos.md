@@ -127,7 +127,7 @@ pnpm --version
 
 ## Step 6: Set Up vcpkg and Install Dependencies
 
-This project uses vcpkg for static linking of C/C++ libraries. Edit `crates/app-core/setup-vcpkg.sh` to define any libraries you need.
+Needed only if the app uses C/C++ libraries. Skip this step while `vcpkg/packages.txt` lists none.
 
 ### Install vcpkg
 
@@ -147,30 +147,21 @@ source ~/.zshrc
 
 ### Install Dependencies
 
-Use the automated installation script (recommended):
+List the libraries in `vcpkg/packages.txt`, one per line, and run the script:
 
 ```bash
 cd ~/path/to/tauri-carbon-starter/crates/app-core
 ./setup-vcpkg.sh
 ```
 
-Or install manually:
+The triplet matches the machine that runs the script. To use another one, pass it as an argument, such as `./setup-vcpkg.sh x64-osx`.
 
-```bash
-cd ~/Developer/vcpkg
-
-# Example for Apple Silicon (M1/M2/M3)
-./vcpkg install <package>:arm64-osx
-
-# Example for Intel Mac
-./vcpkg install <package>:x64-osx
-```
-
-Installed libraries depend on what you define in `crates/app-core/setup-vcpkg.sh`.
+The libraries go into `$VCPKG_ROOT/installed`, where `*-sys` crates and `build.rs` files that use the [`vcpkg`](https://crates.io/crates/vcpkg) crate find them. In the shell that builds the app, set the environment variables that the script prints at the end.
 
 ### Verify Installation
 
 ```bash
+cd "$VCPKG_ROOT"
 ./vcpkg list
 ```
 
