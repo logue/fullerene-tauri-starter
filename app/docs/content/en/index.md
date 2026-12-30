@@ -3,7 +3,7 @@
 A desktop application template built with Tauri v2, Vue 3, Carbon and Rstack.
 
 - [Developer Setup](./developer-setup.md)
-- [Architecture](./architecture.md)
+- [Architecture](./architecture.mdx)
 - [Build: Windows](./build-windows.md)
 - [Build: macOS](./build-macos.md)
 - [Build: Linux](./build-linux.md)

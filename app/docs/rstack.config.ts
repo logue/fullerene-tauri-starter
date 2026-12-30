@@ -1,9 +1,14 @@
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 import { define } from 'rstack';
 import { loadEnv } from 'rstack/app';
 
 import { pluginFullerene } from '@c60/rspress';
+import { remarkTreeCodeView } from '@c60/rspress/experimental/remark-tree-view';
+
+/** Resolves the file path of a package export. */
+const require = createRequire(import.meta.url);
 
 /** Values shared with the app through the root .env file. */
 const { parsed } = loadEnv({
@@ -38,6 +43,11 @@ define.doc({
     localeRedirect: 'only-default-lang'
   },
   plugins: [pluginFullerene()],
+  // Shows `tree` code fences as directory trees (experimental in @c60/rspress).
+  markdown: {
+    remarkPlugins: [remarkTreeCodeView],
+    globalComponents: [require.resolve('@c60/rspress/experimental/tree-code-view')]
+  },
   themeConfig: {
     socialLinks: parsed.PUBLIC_PROJECT_URL
       ? [
