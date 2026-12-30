@@ -2,8 +2,8 @@
 
 - `app/ui`: Vue 3 + Carbon Web Components, built with Rstack (Rsbuild)
 - `crates/app-core`: Rust + Tauri v2
-- `scripts`: automation scripts
-- `docker`: reproducible build helpers
+- `docker`: Dockerfiles for reproducible builds
+- `scripts`: build and release scripts (`scripts/container` runs inside the containers)
 - `vcpkg`: C/C++ libraries to install with vcpkg, and triplets
 - `app/docs`: multilingual documentation site (Rspress)
 
@@ -61,6 +61,10 @@ The main directories and files:
 ├── docker
 │   └── ...
 ├── scripts
+│   ├── build
+│   │   └── ...
+│   ├── container
+│   │   └── ...
 │   └── ...
 ├── vcpkg
 │   ├── triplets

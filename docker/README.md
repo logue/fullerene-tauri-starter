@@ -22,24 +22,24 @@
 
 ```bash
 # x64ビルド
-./scripts/docker/docker-build.sh x64
+./scripts/build-linux-docker.sh x64
 
 # ARM64ビルド
-./scripts/docker/docker-build.sh arm64
+./scripts/build-linux-docker.sh arm64
 ```
 
 Windowsから（PowerShell）：
 
 ```powershell
 # x64ビルド
-pnpm run build:tauri:linux-docker-x64
+pnpm run build:tauri:linux-x64
 
 # ARM64ビルド
-pnpm run build:tauri:linux-docker-arm64
+pnpm run build:tauri:linux-arm64
 ```
 
 ## 詳細情報
 
 - [Docker Build Guide](../app/docs/content/ja/build-linux-docker.md) - Linux/macOSでの使用方法
 - [Docker Build on Windows](../app/docs/content/ja/build-windows.md) - Windowsでの使用方法
-- [Build Scripts](../scripts/docker/) - Dockerビルドスクリプト
+- [Container Scripts](../scripts/container/) - コンテナ内で実行されるスクリプト

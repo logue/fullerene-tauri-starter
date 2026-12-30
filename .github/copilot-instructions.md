@@ -34,7 +34,7 @@ pnpm run test
 # Tauri builds
 pnpm run build:tauri                     # current platform
 pnpm --filter tauri-ui build:tauri:mac   # macOS Universal binary (Apple Silicon + Intel)
-./scripts/docker/docker-build.sh x64    # Linux via Docker (see app/docs/content/en/build-linux-docker.md)
+./scripts/build-linux-docker.sh x64      # Linux via Docker (see app/docs/content/en/build-linux-docker.md)
 pnpm run package:chocolatey              # Windows .nuspec
 pnpm run package:homebrew               # macOS .rb formula
 

@@ -2,8 +2,8 @@
 
 - `app/ui`: Vue 3 + Carbon Web Components（Rstack / Rsbuild でビルド）
 - `crates/app-core`: Rust + Tauri v2
-- `scripts`: 自動化スクリプト
-- `docker`: 再現可能ビルドの補助
+- `docker`: 再現可能なビルドのための Dockerfile
+- `scripts`: ビルドとリリース用のスクリプト（`scripts/container` はコンテナ内で実行）
 - `vcpkg`: vcpkgで入れるC/C++ライブラリの一覧とトリプレット
 - `app/docs`: 多言語ドキュメントサイト（Rspress）
 
@@ -61,6 +61,10 @@
 ├── docker
 │   └── ...
 ├── scripts
+│   ├── build
+│   │   └── ...
+│   ├── container
+│   │   └── ...
 │   └── ...
 ├── vcpkg
 │   ├── triplets

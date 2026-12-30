@@ -43,7 +43,7 @@ scripts/
 ├── build/              # ネイティブビルドスクリプト
 │   ├── build-windows-admin.ps1
 │   └── build-windows.ps1
-├── docker/             # Dockerビルドスクリプト
+├── container/          # コンテナ内で実行されるスクリプト
 │   ├── docker-build.cmd
 │   ├── docker-build.ps1
 │   └── docker-build.sh
@@ -74,23 +74,9 @@ Windows用のネイティブビルドスクリプト（vcpkg使用）
 
 ### Dockerビルド
 
-#### `docker/docker-build.sh`
+#### `container/`
 
-Linux向けクロスプラットフォームビルド（Bash）
-
-```bash
-./scripts/docker/docker-build.sh x64    # x86_64
-./scripts/docker/docker-build.sh arm64  # ARM64
-```
-
-#### `docker/docker-build.ps1`
-
-Linux向けクロスプラットフォームビルド（PowerShell）
-
-```powershell
-.\scripts\docker\docker-build.ps1 -Target x64
-.\scripts\docker\docker-build.ps1 -Target arm64
-```
+コンテナ内で実行されるスクリプトです。`docker/` のDockerfileから呼び出されるため、直接実行しません。Linux向けのビルドには、次の `build-linux-docker` を使います。
 
 #### `build-linux-docker.sh` / `build-linux-docker.ps1`
 
