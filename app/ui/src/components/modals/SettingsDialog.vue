@@ -48,31 +48,11 @@ en:
   common_options: Common Options
   placeholder: Here you can add common settings for your application.
   settings: Settings
-fr:
-  close: Fermer
-  common_options: Options communes
-  placeholder: Ajoutez ici les paramètres communs de votre application.
-  settings: Paramètres
 ja:
   close: 閉じる
   common_options: 共通設定
   placeholder: ここにアプリケーションの共通設定を追加してください。
   settings: 設定
-ko:
-  close: 닫기
-  common_options: 공통 설정
-  placeholder: 여기에 애플리케이션의 공통 설정을 추가하세요.
-  settings: 설정
-zhHant:
-  close: 關閉
-  common_options: 共通設定
-  placeholder: 請在此處新增應用程式的共通設定。
-  settings: 設定
-zhHans:
-  close: 关闭
-  common_options: 通用设置
-  placeholder: 请在此处添加应用程序的通用设置。
-  settings: 设置
 </i18n>
 
 <style lang="scss" scoped>

@@ -42,14 +42,10 @@ If appropriate, add a composable in `app/ui/src/composables/` to encapsulate the
 
 ## Step 5 — i18n: Add UI strings
 
-Add all new UI strings (labels, messages, errors) to **all 6 locale files**:
+Add all new UI strings (labels, messages, errors) to **both locale files**:
 
 - `app/ui/src/locales/en.yaml`
 - `app/ui/src/locales/ja.yaml`
-- `app/ui/src/locales/fr.yaml`
-- `app/ui/src/locales/ko.yaml`
-- `app/ui/src/locales/zhHans.yaml`
-- `app/ui/src/locales/zhHant.yaml`
 
 ## Step 6 — Verify
 

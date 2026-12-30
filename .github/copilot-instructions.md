@@ -86,7 +86,7 @@ async fn my_command(app: AppHandle, param: String) -> Result<String, String> {
 
 ### Frontend
 
-**UI strings** — must be added for **all 6 locales** (`en`, `ja`, `fr`, `ko`, `zhHans`, `zhHant`), in the component's `<i18n>` block or `app/ui/src/locales/*.yaml`. Never hard-code display text.
+**UI strings** — must be added for **both locales** (`en`, `ja`), in the component's `<i18n>` block or `app/ui/src/locales/*.yaml`. Never hard-code display text.
 
 **Calling Tauri commands**:
 

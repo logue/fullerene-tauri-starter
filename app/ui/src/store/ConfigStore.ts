@@ -1,13 +1,7 @@
 import { defineStore } from 'pinia';
 import { computed, type Ref, ref, watch } from 'vue';
 
-import { i18n } from '@/plugins/i18n';
-
-/** BCP 47 tags for locale keys that are not valid tags themselves. */
-const HTML_LANG: Record<string, string> = {
-  zhHans: 'zh-Hans',
-  zhHant: 'zh-Hant'
-};
+import { i18n, resolveLocale } from '@/plugins/i18n';
 
 /** Config Store (saved in localStorage) */
 const useConfigStore = defineStore(
@@ -29,8 +23,11 @@ const useConfigStore = defineStore(
     watch(
       locale,
       value => {
-        i18n.global.locale.value = value as typeof i18n.global.locale.value;
-        document.documentElement.lang = HTML_LANG[value] ?? value;
+        // A saved locale may no longer be supported.
+        const supported = resolveLocale(value);
+        locale.value = supported;
+        i18n.global.locale.value = supported;
+        document.documentElement.lang = supported;
       },
       { immediate: true }
     );

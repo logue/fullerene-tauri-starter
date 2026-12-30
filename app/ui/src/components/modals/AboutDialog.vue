@@ -59,36 +59,12 @@ en:
   close: Close
   ok: OK
   version: Version
-fr:
-  about_title: À propos de cette application
-  build: 'Build :'
-  close: Fermer
-  ok: OK
-  version: Version
 ja:
   about_title: このアプリケーションについて
   build: 'ビルド日時:'
   close: 閉じる
   ok: OK
   version: バージョン
-ko:
-  about_title: 이 애플리케이션에 대하여
-  build: '빌드:'
-  close: 닫기
-  ok: 확인
-  version: 버전
-zhHant:
-  about_title: 關於這個應用程式
-  build: '建置日期:'
-  close: 關閉
-  ok: 確定
-  version: 版本
-zhHans:
-  about_title: 关于这个应用程序
-  build: '构建日期:'
-  close: 关闭
-  ok: 确定
-  version: 版本
 </i18n>
 
 <style lang="scss" scoped>

@@ -29,10 +29,20 @@ describe('ConfigStore', () => {
   });
 
   it('applies the locale to vue-i18n and the document', async () => {
-    useConfigStore().setLocale('zhHant');
+    useConfigStore().setLocale('ja');
     await nextTick();
 
-    expect(i18n.global.locale.value).toBe('zhHant');
-    expect(document.documentElement.lang).toBe('zh-Hant');
+    expect(i18n.global.locale.value).toBe('ja');
+    expect(document.documentElement.lang).toBe('ja');
+  });
+
+  it('falls back to English for a locale that is not supported', async () => {
+    const store = useConfigStore();
+    store.setLocale('zhHant');
+    await nextTick();
+
+    expect(store.locale).toBe('en');
+    expect(i18n.global.locale.value).toBe('en');
+    expect(document.documentElement.lang).toBe('en');
   });
 });
