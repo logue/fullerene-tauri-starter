@@ -4,11 +4,11 @@
 
 **Tauri v2 desktop app** — Vue 3 (TypeScript) frontend + Rust backend, pnpm monorepo.
 
-| Layer     | Location        | Key Tech                                                 |
-| --------- | --------------- | -------------------------------------------------------- |
-| Frontend  | `frontend/src/` | Vue 3, Carbon Web Components, Rstack, Pinia, vue-i18n 11 |
-| Backend   | `backend/src/`  | Rust (edition 2024), Tauri v2                            |
-| Docs site | `docs/`         | Rspress (separate workspace)                             |
+| Layer     | Location               | Key Tech                                                 |
+| --------- | ---------------------- | -------------------------------------------------------- |
+| Frontend  | `app/ui/src/`          | Vue 3, Carbon Web Components, Rstack, Pinia, vue-i18n 11 |
+| Backend   | `crates/app-core/src/` | Rust (edition 2024), Tauri v2                            |
+| Docs site | `app/docs/`            | Rspress (separate workspace)                             |
 
 **Prerequisites**: Node.js ≥ 24, pnpm ≥ 12, Rust ≥ 1.100.1, Tauri CLI
 
@@ -33,14 +33,14 @@ pnpm run test
 
 # Tauri builds
 pnpm run build:tauri                     # current platform
-pnpm --filter frontend build:tauri:mac   # macOS Universal binary (Apple Silicon + Intel)
-./scripts/docker/docker-build.sh x64    # Linux via Docker (see docs/content/en/build-linux-docker.md)
+pnpm --filter ui build:tauri:mac   # macOS Universal binary (Apple Silicon + Intel)
+./scripts/docker/docker-build.sh x64    # Linux via Docker (see app/docs/content/en/build-linux-docker.md)
 pnpm run package:chocolatey              # Windows .nuspec
 pnpm run package:homebrew               # macOS .rb formula
 
 # Rust only
-cd backend && cargo test
-cd backend && cargo build --release
+cd crates/app-core && cargo test
+cd crates/app-core && cargo build --release
 ```
 
 ## Critical Conventions
@@ -51,7 +51,7 @@ When handling tasks, always check and use relevant skills based on `skills-lock.
 
 - Prefer each skill's `SKILL.md` as the entry point.
 - Use the linked `references/*.md` files when deeper details are required.
-- If skill guidance conflicts with directory-level instructions (`backend/AGENTS.md`, `.github/instructions/*`), follow the narrower-scope instruction.
+- If skill guidance conflicts with directory-level instructions (`crates/app-core/AGENTS.md`, `.github/instructions/*`), follow the narrower-scope instruction.
 - Do not assume local skill directories exist in a fresh clone.
 - If a required skill is missing locally, suggest opt-in setup commands:
 
@@ -68,7 +68,7 @@ All app metadata (name, version, URLs, author) lives in [.env](.env). When chang
 
 ### Rust Backend
 
-**Adding a new command** — add to [backend/src/command.rs](backend/src/command.rs), then register in [backend/src/main.rs](backend/src/main.rs):
+**Adding a new command** — add to [crates/app-core/src/command.rs](crates/app-core/src/command.rs), then register in [crates/app-core/src/main.rs](crates/app-core/src/main.rs):
 
 ```rust
 #[tauri::command]
@@ -79,14 +79,14 @@ async fn my_command(app: AppHandle, param: String) -> Result<String, String> {
 }
 ```
 
-- **Logging**: Use `send_log_with_handle(&app, LogLevel::Info, "…")` from [backend/src/lib.rs](backend/src/lib.rs). Never use `println!`.
+- **Logging**: Use `send_log_with_handle(&app, LogLevel::Info, "…")` from [crates/app-core/src/lib.rs](crates/app-core/src/lib.rs). Never use `println!`.
 - **Date/time**: Use `jiff` crate (not `chrono`).
-- **Errors**: Add variants to `AppError` in [backend/src/error.rs](backend/src/error.rs) (thiserror-based). Tauri commands must return `Result<T, String>`.
+- **Errors**: Add variants to `AppError` in [crates/app-core/src/error.rs](crates/app-core/src/error.rs) (thiserror-based). Tauri commands must return `Result<T, String>`.
 - **Module privacy**: Keep modules private; re-export only public API via `lib.rs`.
 
 ### Frontend
 
-**UI strings** — must be added for **all 6 locales** (`en`, `ja`, `fr`, `ko`, `zhHans`, `zhHant`), in the component's `<i18n>` block or `frontend/src/locales/*.yaml`. Never hard-code display text.
+**UI strings** — must be added for **all 6 locales** (`en`, `ja`, `fr`, `ko`, `zhHans`, `zhHant`), in the component's `<i18n>` block or `app/ui/src/locales/*.yaml`. Never hard-code display text.
 
 **Calling Tauri commands**:
 
@@ -100,24 +100,24 @@ const result = await invoke<string>('my_command', { param: 'value' });
 - `ConfigStore` — theme + locale (persisted via `pinia-plugin-persistedstate`)
 - `GlobalStore` — transient UI state (loading, progress, messages)
 
-**pnpm scoping**: Always `pnpm --filter frontend <cmd>` for frontend-only operations.
+**pnpm scoping**: Always `pnpm --filter ui <cmd>` for frontend-only operations.
 
 ## Key Files
 
-| File                                                                               | Purpose                                        |
-| ---------------------------------------------------------------------------------- | ---------------------------------------------- |
-| [backend/src/command.rs](backend/src/command.rs)                                   | Tauri commands — add new commands here         |
-| [backend/src/main.rs](backend/src/main.rs)                                         | App entry — register commands + plugins        |
-| [backend/src/error.rs](backend/src/error.rs)                                       | `AppError` variants                            |
-| [backend/src/lib.rs](backend/src/lib.rs)                                           | Public API: `send_log_with_handle`, `LogLevel` |
-| [frontend/src/components/MainContent.vue](frontend/src/components/MainContent.vue) | Main UI component                              |
-| [.env](.env)                                                                       | App metadata & version (source of truth)       |
+| File                                                                           | Purpose                                        |
+| ------------------------------------------------------------------------------ | ---------------------------------------------- |
+| [crates/app-core/src/command.rs](crates/app-core/src/command.rs)               | Tauri commands — add new commands here         |
+| [crates/app-core/src/main.rs](crates/app-core/src/main.rs)                     | App entry — register commands + plugins        |
+| [crates/app-core/src/error.rs](crates/app-core/src/error.rs)                   | `AppError` variants                            |
+| [crates/app-core/src/lib.rs](crates/app-core/src/lib.rs)                       | Public API: `send_log_with_handle`, `LogLevel` |
+| [app/ui/src/components/MainContent.vue](app/ui/src/components/MainContent.vue) | Main UI component                              |
+| [.env](.env)                                                                   | App metadata & version (source of truth)       |
 
 ## Platform Build Docs
 
-See `docs/content/en/` for detailed platform guides:
+See `app/docs/content/en/` for detailed platform guides:
 
-- [build-linux.md](docs/content/en/build-linux.md) / [build-linux-docker.md](docs/content/en/build-linux-docker.md)
-- [build-macos.md](docs/content/en/build-macos.md)
-- [build-windows.md](docs/content/en/build-windows.md)
-- [publishing.md](docs/content/en/publishing.md) — Chocolatey & Homebrew packaging
+- [build-linux.md](app/docs/content/en/build-linux.md) / [build-linux-docker.md](app/docs/content/en/build-linux-docker.md)
+- [build-macos.md](app/docs/content/en/build-macos.md)
+- [build-windows.md](app/docs/content/en/build-windows.md)
+- [publishing.md](app/docs/content/en/publishing.md) — Chocolatey & Homebrew packaging

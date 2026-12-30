@@ -1,14 +1,14 @@
 # AGENTS.md
 
 Repository-wide rules for AI coding agents. Narrower scope wins on conflict:
-`backend/AGENTS.md`, `.github/instructions/*` > `.github/copilot-instructions.md` > this file.
+`crates/app-core/AGENTS.md`, `.github/instructions/*` > `.github/copilot-instructions.md` > this file.
 
 ## Repository
 
-- Monorepo: `frontend/` (Vue 3 + Carbon Web Components, Rstack), `backend/` (Rust 2024 + Tauri v2), `docs/` (Rspress).
+- Monorepo: `app/ui/` (Vue 3 + Carbon Web Components, Rstack), `crates/app-core/` (Rust 2024 + Tauri v2), `app/docs/` (Rspress).
 - Package manager: pnpm. Tooling runs through Rstack (`rs`, see below).
 - Keep the repository template-generic; no product-specific logic.
-- `.env` is the source of truth for app name/version; sync with `pnpm --filter frontend sync:env` instead of editing version fields.
+- `.env` is the source of truth for app name/version; sync with `pnpm --filter ui sync:env` instead of editing version fields.
 
 ## Skills
 
@@ -63,14 +63,14 @@ Rstack CLI (`rs`) runs Rsbuild, Rstest and Rspress from each package's `rstack.c
 
 - Docs: `node_modules/rstack/docs/llms.txt`, or <https://rstack.rs/llms.txt>. Run `rs -h` for CLI help.
 - Import test APIs from `rstack/test` and Rsbuild helpers from `rstack/app`.
-- No Tauri plugin for Rsbuild is needed; the Tauri-related options are commented in `frontend/rstack.config.ts`.
-- `server.port` there and `build.devUrl` in `backend/tauri.conf.json` must match.
+- No Tauri plugin for Rsbuild is needed; the Tauri-related options are commented in `app/ui/rstack.config.ts`.
+- `server.port` there and `build.devUrl` in `crates/app-core/tauri.conf.json` must match.
 
 ## Carbon
 
 The UI uses the official `@carbon/web-components` as custom elements. Do not add `@carbon/vue` or `@carbon/react`.
 
-- Register components in `frontend/src/plugins/carbon.ts`, always through their `index.js`.
+- Register components in `app/ui/src/plugins/carbon.ts`, always through their `index.js`.
 - Pass booleans, numbers and objects with `.prop` (`:open.prop="open"`); strings can be plain attributes.
 - Events are `cds-*` custom events, such as `@cds-modal-closed`. `v-model` works on `cds-textarea` and `cds-text-input`.
 - Icons: import from `@carbon/icons/es/<name>/<size>.js` and render with `<cds-icon>`.

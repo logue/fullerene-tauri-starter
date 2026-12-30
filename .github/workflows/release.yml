@@ -48,15 +48,15 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm --filter frontend sync:env
+      - run: pnpm --filter ui sync:env
 
       # Creates a draft release and uploads the installers to it.
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          projectPath: backend
-          tauriScript: pnpm --dir ../frontend tauri
+          projectPath: crates/app-core
+          tauriScript: pnpm --dir ../../app/ui tauri
           tagName: ${{ github.ref_name }}
           releaseName: ${{ github.ref_name }}
           releaseDraft: true

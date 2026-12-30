@@ -168,6 +168,6 @@ x86_64ライブラリのセットアップ
 
 ## 詳細情報
 
-- [Development Documentation](../docs/content/ja/) - ビルド手順の詳細
+- [Development Documentation](../app/docs/content/ja/) - ビルド手順の詳細
 - [Docker Configuration](../docker/) - Dockerファイルの説明
 - [Main README](../ReadMe.md) - プロジェクト概要

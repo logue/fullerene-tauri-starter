@@ -1,14 +1,14 @@
 ---
 description: 'Use when writing Rust code in the backend: adding Tauri commands, error types, logging, date/time handling, or platform-specific code. Covers Tauri v2 patterns, AppError, send_log_with_handle, and module structure.'
-applyTo: 'backend/src/**'
+applyTo: 'crates/app-core/src/**'
 ---
 
 # Rust Backend Conventions
 
 ## Adding a Tauri Command
 
-1. Add the function to [backend/src/command.rs](../../../backend/src/command.rs).
-2. Register it in [backend/src/main.rs](../../../backend/src/main.rs) inside `tauri::generate_handler![]`.
+1. Add the function to [crates/app-core/src/command.rs](../../crates/app-core/src/command.rs).
+2. Register it in [crates/app-core/src/main.rs](../../crates/app-core/src/main.rs) inside `tauri::generate_handler![]`.
 
 ```rust
 // command.rs
@@ -46,7 +46,7 @@ Available levels: `LogLevel::Debug`, `LogLevel::Info`, `LogLevel::Warn`, `LogLev
 
 ## Error Handling
 
-Add new variants to `AppError` in [backend/src/error.rs](../../../backend/src/error.rs):
+Add new variants to `AppError` in [crates/app-core/src/error.rs](../../crates/app-core/src/error.rs):
 
 ```rust
 // error.rs

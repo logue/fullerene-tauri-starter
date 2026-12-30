@@ -1,6 +1,6 @@
 ---
 description: 'Use when writing Vue 3 components, composables, stores, or TypeScript code in the frontend. Covers Carbon Web Components, Pinia state management, vue-i18n, Tauri API calls, and project-specific conventions.'
-applyTo: 'frontend/src/**'
+applyTo: 'app/ui/src/**'
 ---
 
 # Frontend Conventions
@@ -8,7 +8,7 @@ applyTo: 'frontend/src/**'
 ## Component Patterns (Vue 3 + Carbon)
 
 - Use **Composition API with `<script setup lang="ts">`** — no Options API.
-- Carbon custom elements (`cds-*`) are registered in `frontend/src/plugins/carbon.ts`; add new ones there.
+- Carbon custom elements (`cds-*`) are registered in `app/ui/src/plugins/carbon.ts`; add new ones there.
 - Import icons from `@carbon/icons/es/<name>/<size>.js` and render them with `<cds-icon>`.
 - Pass booleans, numbers and objects with `.prop`.
 
@@ -32,7 +32,7 @@ const { t } = useI18n();
 
 ## i18n — All 6 Locales Required
 
-Every UI string must exist for **all 6 locales** (`en`, `ja`, `fr`, `ko`, `zhHans`, `zhHant`), in the component's `<i18n>` block or `frontend/src/locales/*.yaml`. Never hard-code display text.
+Every UI string must exist for **all 6 locales** (`en`, `ja`, `fr`, `ko`, `zhHans`, `zhHant`), in the component's `<i18n>` block or `app/ui/src/locales/*.yaml`. Never hard-code display text.
 
 ```typescript
 // In component
@@ -51,14 +51,14 @@ import { invoke } from '@tauri-apps/api/core';
 const result = await invoke<string>('command_name', { param: 'value' });
 ```
 
-Listen for backend events via `useLogger` composable (already set up in `frontend/src/composables/useLogger.ts`). Avoid calling `listen()` directly in components.
+Listen for backend events via `useLogger` composable (already set up in `app/ui/src/composables/useLogger.ts`). Avoid calling `listen()` directly in components.
 
 ## State Management (Pinia)
 
-| Store         | Location                            | Usage                                         |
-| ------------- | ----------------------------------- | --------------------------------------------- |
-| `ConfigStore` | `frontend/src/store/ConfigStore.ts` | Theme, locale — **persisted** to localStorage |
-| `GlobalStore` | `frontend/src/store/GlobalStore.ts` | Loading, progress, toast messages — transient |
+| Store         | Location                          | Usage                                         |
+| ------------- | --------------------------------- | --------------------------------------------- |
+| `ConfigStore` | `app/ui/src/store/ConfigStore.ts` | Theme, locale — **persisted** to localStorage |
+| `GlobalStore` | `app/ui/src/store/GlobalStore.ts` | Loading, progress, toast messages — transient |
 
 ```typescript
 import { useGlobalStore } from '@/store';
@@ -69,7 +69,7 @@ globalStore.setMessage('Done', 'success'); // info | success | warning | error
 
 ## Composables
 
-Add new composables to `frontend/src/composables/` following the `use*` naming convention. Each composable should isolate a single concern.
+Add new composables to `app/ui/src/composables/` following the `use*` naming convention. Each composable should isolate a single concern.
 
 Existing composables:
 
@@ -90,11 +90,11 @@ notification.error(t('message.failed'));
 
 ## pnpm Scoping
 
-Run frontend-only commands with `pnpm --filter frontend <cmd>`. Never run `pnpm` at repo root for frontend-specific tasks.
+Run frontend-only commands with `pnpm --filter ui <cmd>`. Never run `pnpm` at repo root for frontend-specific tasks.
 
 ## Path Aliases
 
-Use `@/` for `frontend/src/` in all imports:
+Use `@/` for `app/ui/src/` in all imports:
 
 ```typescript
 import MyComponent from '@/components/MyComponent.vue';

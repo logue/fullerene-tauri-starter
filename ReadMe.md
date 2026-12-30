@@ -1,6 +1,6 @@
 <figure align="center">
 
-![logo](./backend/icons/Square284x284Logo.png)
+![logo](./crates/app-core/icons/Square284x284Logo.png)
 
 </figure>
 
@@ -95,7 +95,7 @@ npx skills add https://github.com/harlan-zw/vue-ecosystem-skills --skill vue-i18
 
 ## Carbon with Vue
 
-The UI uses IBM's official [`@carbon/web-components`](https://web-components.carbondesignsystem.com/) as custom elements, not the Vue port of Carbon. Register the components you use in `frontend/src/plugins/carbon.ts`, then write them in templates:
+The UI uses IBM's official [`@carbon/web-components`](https://web-components.carbondesignsystem.com/) as custom elements, not the Vue port of Carbon. Register the components you use in `app/ui/src/plugins/carbon.ts`, then write them in templates:
 
 ```vue
 <cds-modal :open.prop="open" @cds-modal-closed="open = false">
@@ -157,47 +157,49 @@ After changing `VERSION` in `.env`, run the version sync script to update all co
 
 This will automatically update:
 
-- `frontend/package.json`
-- `backend/tauri.conf.json`
-- `backend/Cargo.toml`
+- `app/ui/package.json`
+- `crates/app-core/tauri.conf.json`
+- `crates/app-core/Cargo.toml`
 
 ### 4. Other Customizations
 
-1. Replace icons in `backend/icons/`
-2. Customize `frontend/src/components/MainContent.vue` with your own logic
-3. Add your own Tauri commands in `backend/src/command.rs`
-4. Update localization files in `frontend/src/locales/`
-5. Edit `backend/setup-vcpkg.sh` and `backend/setup-vcpkg.ps1` to statically link any vcpkg libraries your app needs
+1. Replace icons in `crates/app-core/icons/`
+2. Customize `app/ui/src/components/MainContent.vue` with your own logic
+3. Add your own Tauri commands in `crates/app-core/src/command.rs`
+4. Update localization files in `app/ui/src/locales/`
+5. Edit `crates/app-core/setup-vcpkg.sh` and `crates/app-core/setup-vcpkg.ps1` to statically link any vcpkg libraries your app needs
 
 ## Project Structure
 
 ```
 .
-├─ frontend/                # Frontend (Vue 3 + Carbon + Rstack)
-│  ├─ src/
-│  │  ├─ components/         # UI components
-│  │  ├─ composables/        # Reusable logic (hooks)
-│  │  ├─ locales/            # i18n YAML files
-│  │  ├─ plugins/            # Carbon, i18n
-│  │  ├─ store/              # Pinia stores
-│  │  ├─ styles/             # Global styles
-│  │  └─ types/              # Frontend types
-├─ backend/                 # Rust backend (Tauri)
-│  └─ src/
-│     ├─ main.rs            # Tauri entry
-│     ├─ command.rs         # Tauri commands
-│     ├─ error.rs           # App error types
-│     ├─ logging.rs         # Logging helpers
-│     └─ lib.rs             # Public exports
-├─ docs/                     # Documentation site (Rspress)
+├─ app/                      # User-facing packages
+│  ├─ ui/                    # Frontend (Vue 3 + Carbon + Rstack)
+│  │  └─ src/
+│  │     ├─ components/      # UI components
+│  │     ├─ composables/     # Reusable logic (hooks)
+│  │     ├─ locales/         # i18n YAML files
+│  │     ├─ plugins/         # Carbon, i18n
+│  │     ├─ store/           # Pinia stores
+│  │     ├─ styles/          # Global styles
+│  │     └─ types/           # Frontend types
+│  └─ docs/                  # Documentation site (Rspress)
+├─ crates/                   # Rust crates (Cargo workspace)
+│  └─ app-core/              # Tauri application
+│     └─ src/
+│        ├─ main.rs          # Tauri entry
+│        ├─ command.rs       # Tauri commands
+│        ├─ error.rs         # App error types
+│        ├─ logging.rs       # Logging helpers
+│        └─ lib.rs           # Public exports
 ├─ scripts/                  # Utility scripts (version sync, etc.)
 ├─ .env                      # App configuration
 └─ ReadMe.md                 # Project overview
 ```
 
-- frontend/src is the Vue frontend and UI logic.
-- backend/src is the Rust backend for Tauri commands.
-- docs is the static documentation site.
+- app/ui/src is the Vue frontend and UI logic.
+- crates/app-core/src is the Rust backend for Tauri commands.
+- app/docs is the static documentation site.
 
 ## License
 

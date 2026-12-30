@@ -40,16 +40,14 @@ if ($nasmInstalled) {
 
 Write-Host ""
 Write-Host "[ステップ 2/4] ビルドキャッシュをクリアします..." -ForegroundColor Yellow
-Set-Location "$PSScriptRoot\backend"
+$rootDir = Resolve-Path "$PSScriptRoot\..\.."
+Set-Location "$rootDir\crates\app-core"
 cargo clean
 Write-Host "キャッシュをクリアしました。" -ForegroundColor Green
 
 Write-Host ""
 Write-Host "[ステップ 3/4] アプリケーションをビルドします..." -ForegroundColor Yellow
-Set-Location "$PSScriptRoot\frontend"
-
 # build-msvc.ps1を使用してビルド
-Set-Location ..\backend
 .\build-msvc.ps1
 
 $buildSuccess = ($LASTEXITCODE -eq 0)
