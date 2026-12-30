@@ -90,7 +90,7 @@ INCLUDE_APPIMAGE=true bash scripts/build-linux-docker.sh x64
 
 ## ⚙️ ビルド設定のカスタマイズ
 
-`.env` ファイルでビルド設定をカスタマイズできます：
+`.env` ファイルでビルド設定をカスタマイズできます。`.env.example` をコピーして作成してください（Gitの管理対象外です）：
 
 ```bash
 # Docker Build Settings

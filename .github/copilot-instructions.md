@@ -12,7 +12,7 @@
 
 **Prerequisites**: Node.js ≥ 24, pnpm ≥ 12, Rust ≥ 1.100.1, Tauri CLI
 
-> **Template note**: This is a base template project. Downstream projects fork this repo and customize `.env`. Keep the template generic — no project-specific logic should be added here.
+> **Template note**: This is a base template project. Downstream projects fork this repo and customize `app.env`. Keep the template generic — no project-specific logic should be added here.
 
 ## Build & Test Commands
 
@@ -62,9 +62,9 @@ npx skills add https://github.com/hyf0/vue-skills --skill vue-best-practices
 npx skills add https://github.com/harlan-zw/vue-ecosystem-skills --skill vue-i18n-skilld
 ```
 
-### Version & Config — `.env` is the Source of Truth
+### Version & Config — `app.env` is the Source of Truth
 
-All app metadata (name, version, URLs, author) lives in [.env](.env). When changing the version, run `scripts/sync-version.sh` (or `scripts/update-version.ps1`) — this syncs to `Cargo.toml`, `package.json`, and `tauri.conf.json`. **Never edit those files directly.**
+All app metadata (name, version, URLs, author) lives in [app.env](app.env). When changing the version, run `scripts/sync-version.sh` (or `scripts/update-version.ps1`) — this syncs to `Cargo.toml`, `package.json`, and `tauri.conf.json`. **Never edit those files directly.**
 
 ### Rust Backend
 
@@ -111,7 +111,7 @@ const result = await invoke<string>('my_command', { param: 'value' });
 | [crates/app-core/src/error.rs](crates/app-core/src/error.rs)                   | `AppError` variants                            |
 | [crates/app-core/src/lib.rs](crates/app-core/src/lib.rs)                       | Public API: `send_log_with_handle`, `LogLevel` |
 | [app/ui/src/components/MainContent.vue](app/ui/src/components/MainContent.vue) | Main UI component                              |
-| [.env](.env)                                                                   | App metadata & version (source of truth)       |
+| [app.env](app.env)                                                             | App metadata & version (source of truth)       |
 
 ## Platform Build Docs
 

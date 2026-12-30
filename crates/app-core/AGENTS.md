@@ -15,4 +15,4 @@ Load the `tauri-v2` and `rust-best-practices` skills before changing code here.
 - Log with `send_log_with_handle` / `LogLevel` (re-exported from `src/lib.rs`); no `println!`.
 - Date/time: `jiff` (1.x, e.g. `jiff::ZonedDateTime`); do not add `chrono`.
 - Keep modules private; re-export only intentional APIs from `lib.rs`.
-- Do not edit the version in `Cargo.toml` by hand (it is synced from `.env`).
+- Do not edit the version in `Cargo.toml` by hand (it is synced from `app.env`).

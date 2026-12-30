@@ -25,14 +25,14 @@ class {{CLASS_NAME}} < Formula
   sha256 "{{SHA256_UNIVERSAL}}"
 ```
 
-実際の値は、ビルド時に**ルートディレクトリの`.env`ファイル**から自動的に読み取られます：
+実際の値は、ビルド時に**ルートディレクトリの`app.env`ファイル**から自動的に読み取られます：
 
 ```dotenv
-# .env
+# app.env
 VERSION=1.0.0
-PUBLIC_APP_NAME=Your App Name
+PUBLIC_APP_NAME="Your App Name"
 APP_NAME_KEBAB=your-app-name
-HOMEBREW_DESC=Your app description
+HOMEBREW_DESC="Your app description"
 PUBLIC_PROJECT_URL=https://github.com/username/repository
 ```
 
@@ -50,7 +50,7 @@ bash scripts/build-homebrew.sh 1.0.0
 
 ビルドスクリプト (`scripts/build-homebrew.sh`) は以下の処理を行います：
 
-1. `.env`ファイルからバージョンとアプリケーション情報を読み取り
+1. `app.env`ファイルからバージョンとアプリケーション情報を読み取り
 2. Universal DMGファイルのSHA256チェックサムを計算
 3. `app.rb.template`から`{APP_NAME_KEBAB}.rb`を生成
 4. 全てのプレースホルダーを実際の値に置換
@@ -90,6 +90,6 @@ brew install --formula .homebrew/{APP_NAME_KEBAB}.rb
 ## 注意事項
 
 - **手動でバージョンやチェックサムを編集しないでください**: Formulaファイル内の値は常にプレースホルダーのままにしてください
-- バージョン変更時は、ルートの`.env`ファイルのみを更新してください
+- バージョン変更時は、ルートの`app.env`ファイルのみを更新してください
 - Universal DMGファイル(`pnpm run build:tauri:mac`)をビルド後、`build-homebrew.sh`を実行してFormulaを生成してください
 - チェックサムは、ビルドされたUniversal DMGファイルから自動的に計算されます

@@ -10,14 +10,14 @@ $ErrorActionPreference = "Stop"
 # ルートディレクトリを取得
 $rootDir = Split-Path -Parent $PSScriptRoot
 
-# .envファイルを読み込む
-$envFile = Join-Path $rootDir ".env"
+# app.envファイルを読み込む
+$envFile = Join-Path $rootDir "app.env"
 if (Test-Path $envFile) {
-    Write-Host "📄 .envファイルを読み込んでいます..." -ForegroundColor Cyan
+    Write-Host "📄 app.envファイルを読み込んでいます..." -ForegroundColor Cyan
     Get-Content $envFile | ForEach-Object {
         if ($_ -match '^\s*([^#][^=]+)\s*=\s*(.+)\s*$') {
             $key = $matches[1].Trim()
-            $value = $matches[2].Trim()
+            $value = $matches[2].Trim() -replace '^"(.*)"$', '$1'
             Set-Variable -Name $key -Value $value -Scope Script
         }
     }

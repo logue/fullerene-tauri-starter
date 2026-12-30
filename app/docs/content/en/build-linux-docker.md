@@ -90,7 +90,7 @@ An additional `appimage/` directory will be created with AppImage files.
 
 ## ⚙️ Build Configuration
 
-You can customize build settings in the `.env` file:
+You can customize build settings in the `.env` file. Copy `.env.example` to create it; Git ignores it:
 
 ```bash
 # Docker Build Settings

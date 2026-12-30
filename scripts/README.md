@@ -4,21 +4,21 @@
 
 ## バージョン管理
 
-**すべてのビルドスクリプトは、ルートディレクトリの`.env`ファイルからバージョン情報とアプリケーション設定を自動的に読み取ります。**
+**すべてのビルドスクリプトは、ルートディレクトリの`app.env`ファイルからバージョン情報とアプリケーション設定を自動的に読み取ります。**
 
 ```dotenv
-# .env
+# app.env
 VERSION=1.0.0
-PUBLIC_APP_NAME=Your App Name
+PUBLIC_APP_NAME="Your App Name"
 APP_NAME_KEBAB=your-app-name
-APP_DESCRIPTION=Your app description
-AUTHOR_NAME=Your Name
+APP_DESCRIPTION="Your app description"
+AUTHOR_NAME="Your Name"
 GITHUB_USER=username
 GITHUB_REPO=repository-name
 PUBLIC_PROJECT_URL=https://github.com/username/repository
 ```
 
-バージョンやアプリケーション情報を変更する場合は、`.env`ファイルのみを更新してください。各パッケージマネージャーのテンプレートファイル（`.choco/app.nuspec.template`, `.homebrew/app.rb.template`）は、プレースホルダー（例: `{{VERSION}}`, `{{PUBLIC_APP_NAME}}`）を使用しており、ビルド時に自動的に置換されます。
+バージョンやアプリケーション情報を変更する場合は、`app.env`ファイルのみを更新してください。各パッケージマネージャーのテンプレートファイル（`.choco/app.nuspec.template`, `.homebrew/app.rb.template`）は、プレースホルダー（例: `{{VERSION}}`, `{{PUBLIC_APP_NAME}}`）を使用しており、ビルド時に自動的に置換されます。
 
 ### テンプレートファイル
 
@@ -34,7 +34,7 @@ PUBLIC_PROJECT_URL=https://github.com/username/repository
 - `{{AUTHOR_NAME}}` - 作者名
 - `{{GITHUB_USER}}` - GitHubユーザー名
 - `{{PROJECT_URL}}` - プロジェクトURL (PUBLIC_PROJECT_URL)
-- その他、.envファイル内の変数
+- その他、app.envファイル内の変数
 
 ## ディレクトリ構造
 
@@ -110,10 +110,10 @@ Linux向けクロスプラットフォームビルド（PowerShell）
 
 Windows用Chocolateyパッケージを作成
 
-`.env`からバージョンとアプリケーション情報を読み取り、`.choco/app.nuspec.template`から`.choco/{APP_NAME_KEBAB}.nuspec`を生成し、全てのプレースホルダーを置換します。
+`app.env`からバージョンとアプリケーション情報を読み取り、`.choco/app.nuspec.template`から`.choco/{APP_NAME_KEBAB}.nuspec`を生成し、全てのプレースホルダーを置換します。
 
 ```powershell
-# .envから自動読み取り
+# app.envから自動読み取り
 pnpm run package:chocolatey
 
 # バージョンを明示的に指定
@@ -122,7 +122,7 @@ pnpm run package:chocolatey
 
 **プロセス**:
 
-1. `.env`からバージョンとアプリケーション情報を読み取り
+1. `app.env`からバージョンとアプリケーション情報を読み取り
 2. MSIファイルのSHA256チェックサムを計算
 3. `.choco/app.nuspec.template`から全ての変数を置換
 4. `.nupkg`パッケージを生成
@@ -133,10 +133,10 @@ pnpm run package:chocolatey
 
 macOS用Homebrewフォーミュラを生成
 
-`.env`からバージョンとアプリケーション情報を読み取り、`.homebrew/app.rb.template`から`.homebrew/{APP_NAME_KEBAB}.rb`を生成し、全てのプレースホルダーを置換します。
+`app.env`からバージョンとアプリケーション情報を読み取り、`.homebrew/app.rb.template`から`.homebrew/{APP_NAME_KEBAB}.rb`を生成し、全てのプレースホルダーを置換します。
 
 ```bash
-# .envから自動読み取り
+# app.envから自動読み取り
 pnpm run package:homebrew
 
 # バージョンを明示的に指定
@@ -145,7 +145,7 @@ bash scripts/build-homebrew.sh 3.2.1
 
 **プロセス**:
 
-1. `.env`からバージョンを読み取り
+1. `app.env`からバージョンを読み取り
 2. ARM64とx64版DMGファイルのSHA256を計算
 3. `{{VERSION}}`、`{{SHA256_AARCH64}}`、`{{SHA256_X64}}`を置換
 4. Formulaファイルを更新

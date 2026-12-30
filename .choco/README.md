@@ -28,14 +28,14 @@
 <description>{{APP_DESCRIPTION}}</description>
 ```
 
-実際の値は、ビルド時に**ルートディレクトリの`.env`ファイル**から自動的に読み取られます：
+実際の値は、ビルド時に**ルートディレクトリの`app.env`ファイル**から自動的に読み取られます：
 
 ```dotenv
-# .env
+# app.env
 VERSION=1.0.0
-PUBLIC_APP_NAME=Your App Name
+PUBLIC_APP_NAME="Your App Name"
 APP_NAME_KEBAB=your-app-name
-APP_DESCRIPTION=Your app description
+APP_DESCRIPTION="Your app description"
 ```
 
 ビルドスクリプトは、テンプレートから`{APP_NAME_KEBAB}.nuspec`を生成し、プレースホルダーを実際の値に置換します。
@@ -43,7 +43,7 @@ APP_DESCRIPTION=Your app description
 ## パッケージのビルド
 
 ```powershell
-# .envからバージョンを自動読み取り
+# app.envからバージョンを自動読み取り
 pnpm run package:chocolatey
 
 # または、バージョンを明示的に指定
@@ -52,7 +52,7 @@ pnpm run package:chocolatey
 
 ビルドスクリプト (`scripts/build-chocolatey.ps1`) は以下の処理を行います：
 
-1. `.env`ファイルからバージョンとアプリケーション情報を読み取り
+1. `app.env`ファイルからバージョンとアプリケーション情報を読み取り
 2. MSIファイル（`target/release/bundle/msi/*.msi`）を検索
 3. MSIファイルのSHA256チェックサムを計算
 4. `app.nuspec.template`から`{APP_NAME_KEBAB}.nuspec`を生成
@@ -115,5 +115,5 @@ choco push .\.choco\{APP_NAME_KEBAB}.{VERSION}.nupkg --source https://push.choco
 
 - **テンプレートファイルを編集**: `.nuspec.template`ファイルのバージョンは常に`{{VERSION}}`のままにしてください
 - **生成ファイルは編集不要**: `{APP_NAME_KEBAB}.nuspec`（テンプレートなし）はビルド時に自動生成されるため、直接編集しないでください
-- バージョン変更時は、ルートの`.env`ファイルのみを更新してください
+- バージョン変更時は、ルートの`app.env`ファイルのみを更新してください
 - ビルド前に、`target/release/bundle/msi`内にMSIファイルが存在することを確認してください

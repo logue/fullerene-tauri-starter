@@ -1,17 +1,17 @@
 #!/usr/bin/env pwsh
-# Update version across package.json, tauri.conf.json, and Cargo.toml from .env
+# Update version across package.json, tauri.conf.json, and Cargo.toml from app.env
 
 param(
-    [string]$EnvPath = "../.env"
+    [string]$EnvPath = "../app.env"
 )
 
 $ErrorActionPreference = "Stop"
 
 Write-Host "Reading version from .env..." -ForegroundColor Cyan
 
-# Read version from .env
+# Read version from app.env
 if (-not (Test-Path $EnvPath)) {
-    Write-Error "Error: .env file not found at $EnvPath"
+    Write-Error "Error: app.env file not found at $EnvPath"
     exit 1
 }
 
@@ -28,7 +28,7 @@ foreach ($line in $envContent) {
 }
 
 if ([string]::IsNullOrEmpty($version)) {
-    Write-Error "Error: VERSION not found in .env"
+    Write-Error "Error: VERSION not found in app.env"
     exit 1
 }
 

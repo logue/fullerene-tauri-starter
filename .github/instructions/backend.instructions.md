@@ -97,6 +97,6 @@ macOS-specific crates (`cocoa`, `core-foundation`, etc.) are already in `Cargo.t
 
 ## Cargo / Version Management
 
-**Never edit `Cargo.toml` version directly.** Version is sourced from `.env` and synced via `scripts/sync-version.sh`.
+**Never edit `Cargo.toml` version directly.** Version is sourced from `app.env` and synced via `scripts/sync-version.sh`.
 
 This is a template project — keep `Cargo.toml` dependencies generic; downstream projects add their own crates.

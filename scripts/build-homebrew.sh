@@ -7,11 +7,11 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-# .envファイルを読み込む
-if [ -f "$ROOT_DIR/.env" ]; then
-    echo "📄 .envファイルを読み込んでいます..."
+# app.envファイルを読み込む
+if [ -f "$ROOT_DIR/app.env" ]; then
+    echo "📄 app.envファイルを読み込んでいます..."
     set -a
-    source "$ROOT_DIR/.env"
+    source "$ROOT_DIR/app.env"
     set +a
 fi
 
