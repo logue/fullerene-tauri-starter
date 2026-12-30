@@ -9,7 +9,7 @@ declare const __APP_VERSION__: string;
 /** Build date in ISO 8601 format. */
 declare const __BUILD_DATE__: string;
 
-/** Variables exposed from the root .env file. */
+/** Variables exposed from the root app.env and .env files. */
 interface ImportMetaEnv {
   /** Application display name. */
   readonly PUBLIC_APP_NAME?: string;

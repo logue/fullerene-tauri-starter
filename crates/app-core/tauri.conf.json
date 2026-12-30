@@ -1,9 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Tauri Vue3 App",
-  "mainBinaryName": "Tauri Vue3 App",
+  "productName": "Fullerene Tauri App",
+  "mainBinaryName": "Fullerene Tauri App",
   "version": "0.0.0",
-  "identifier": "dev.logue.tauri-vue3-app",
+  "identifier": "dev.logue.c60-tauri-app",
   "build": {
     "beforeDevCommand": "pnpm --dir app/ui dev",
     "devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
   "app": {
     "windows": [
       {
-        "title": "Tauri Vue3 App",
+        "title": "Fullerene Tauri App",
         "width": 1280,
         "height": 720,
         "minWidth": 720,
@@ -49,7 +49,7 @@
       "icons/icon.ico"
     ],
     "macOS": {
-      "bundleName": "Tauri Vue3 App",
+      "bundleName": "Fullerene Tauri App",
       "minimumSystemVersion": "11.0"
     },
     "windows": {

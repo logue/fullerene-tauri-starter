@@ -7,21 +7,22 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-# .envファイルを読み込む
-if [ -f "$ROOT_DIR/.env" ]; then
-    echo "📄 .envファイルを読み込んでいます..."
+# app.envファイルを読み込む
+if [ -f "$ROOT_DIR/app.env" ]; then
+    echo "📄 app.envファイルを読み込んでいます..."
     set -a
-    source "$ROOT_DIR/.env"
+    source "$ROOT_DIR/app.env"
     set +a
 fi
 
 # コマンドライン引数でバージョンを上書き可能
 VERSION="${1:-${VERSION:-1.0.0}}"
-APP_NAME_KEBAB="${APP_NAME_KEBAB:-tauri-vue3-app}"
+APP_NAME_KEBAB="${APP_NAME_KEBAB:-c60-tauri-app}"
 
 # ケバブケースからパスカルケースに変換（Rubyクラス名用）
-# 例: tauri-vue3-app → TauriVue3App
-CLASS_NAME=$(echo "$APP_NAME_KEBAB" | sed -r 's/(^|-)([a-z0-9])/\U\2/g')
+# 例: c60-tauri-app → C60TauriApp
+# macOS標準のsedは\U（大文字変換）に対応していないため、awkを使う
+CLASS_NAME=$(echo "$APP_NAME_KEBAB" | awk -F- '{for(i=1;i<=NF;i++) printf "%s%s", toupper(substr($i,1,1)), substr($i,2)}')
 
 echo "=== Homebrew Formula Generation ==="
 echo "App Name: $APP_NAME_KEBAB"

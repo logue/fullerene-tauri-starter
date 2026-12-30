@@ -1,16 +1,16 @@
-# macOS用Tauri Vue3 Appのビルド
+# macOS用Fullerene Tauri Appのビルド
 
-このガイドでは、macOSシステムでの開発環境のセットアップとTauri Vue3 Appのビルド手順を説明します。
+このガイドでは、macOSシステムでの開発環境のセットアップとFullerene Tauri Appのビルド手順を説明します。
 
 ## 前提条件
 
 開始する前に、以下が必要です：
 
-- macOS 10.15 (Catalina) 以降
+- macOS 10.15 (Catalina)以降
 - ソフトウェアインストール用の管理者権限
 - ターミナルコマンドの基本的な知識
 
-## ステップ 1: Xcode Command Line Toolsのインストール
+## ステップ1: Xcode Command Line Toolsのインストール
 
 まず、`clang`や`make`などの重要な開発ツールを提供するXcode Command Line Toolsをインストールします：
 
@@ -36,7 +36,7 @@ Target: arm64-apple-darwin23.0.0
 Thread model: posix
 ```
 
-## ステップ 2: Homebrewのインストール
+## ステップ2: Homebrewのインストール
 
 HomebrewはmacOS用のパッケージマネージャーで、開発ツールやライブラリのインストールを簡単にします。
 
@@ -65,9 +65,9 @@ Intel Macの場合、Homebrewは`/usr/local`にインストールされ、既に
 brew --version
 ```
 
-## ステップ 3: Rustのインストール
+## ステップ3: Rustのインストール
 
-Tauri Vue3 AppはRustで構築されているため、Rustツールチェインをインストールする必要があります。
+Fullerene Tauri AppはRustで構築されているため、Rustツールチェインをインストールする必要があります。
 
 ### rustup経由でRustをインストール
 
@@ -92,9 +92,9 @@ cargo --version
 
 `rustc`と`cargo`の両方でバージョン情報が表示されます。
 
-## ステップ 4: Node.jsのインストール
+## ステップ4: Node.jsのインストール
 
-Tauri Vue3 AppのフロントエンドはVue.jsで構築されており、Node.jsが必要です。
+Fullerene Tauri AppのフロントエンドはVue.jsで構築されており、Node.jsが必要です。
 
 ### Homebrew経由でNode.jsをインストール
 
@@ -109,9 +109,9 @@ node --version
 npm --version
 ```
 
-## ステップ 5: pnpmのインストール
+## ステップ5: pnpmのインストール
 
-Tauri Vue3 Appは、パフォーマンスとディスク効率を向上させるためにpnpmをパッケージマネージャーとして使用します。
+Fullerene Tauri Appは、パフォーマンスとディスク効率を向上させるためにpnpmをパッケージマネージャーとして使用します。
 
 ### pnpmのインストール
 
@@ -125,9 +125,9 @@ brew install pnpm
 pnpm --version
 ```
 
-## ステップ 6: vcpkgのセットアップと依存関係のインストール
+## ステップ6: vcpkgのセットアップと依存関係のインストール
 
-C/C++ライブラリを使う場合だけ必要です。`vcpkg/packages.txt` に何も書かれていなければ、このステップは飛ばせます。
+C/C++ライブラリを使う場合だけ必要です。`vcpkg/packages.txt`に何も書かれていなければ、このステップは飛ばせます。
 
 ### vcpkgのインストール
 
@@ -147,16 +147,16 @@ source ~/.zshrc
 
 ### 依存関係のインストール
 
-必要なライブラリを `vcpkg/packages.txt` に1行に1つずつ書き、スクリプトを実行します：
+必要なライブラリを`vcpkg/packages.txt`に1行に1つずつ書き、スクリプトを実行します：
 
 ```bash
-cd ~/path/to/tauri-carbon-starter/crates/app-core
+cd ~/path/to/fullerene-tauri-starter/crates/app-core
 ./setup-vcpkg.sh
 ```
 
 トリプレットは実行中の環境に合わせて選ばれます。別のものを使う場合は引数で指定します（例: `./setup-vcpkg.sh x64-osx`）。
 
-ライブラリは `$VCPKG_ROOT/installed` に入ります。Rustからは [`vcpkg`](https://crates.io/crates/vcpkg) クレートを使う `*-sys` クレートや `build.rs` が参照します。ビルドするシェルで、スクリプトが最後に表示する環境変数を設定してください。
+ライブラリは`$VCPKG_ROOT/installed`に入ります。Rustからは[`vcpkg`](https://crates.io/crates/vcpkg)クレートを使う`*-sys`クレートや`build.rs`が参照します。ビルドするシェルで、スクリプトが最後に表示する環境変数を設定してください。
 
 ### インストール確認
 
@@ -165,15 +165,15 @@ cd "$VCPKG_ROOT"
 ./vcpkg list
 ```
 
-## ステップ 7: Tauri Vue3 Appのクローンとビルド
+## ステップ7: Fullerene Tauri Appのクローンとビルド
 
-これでTauri Vue3 Appをクローンしてビルドする準備が整いました。
+これでFullerene Tauri Appをクローンしてビルドする準備が整いました。
 
 ### リポジトリのクローン
 
 ```bash
-git clone https://github.com/logue/tauri-carbon-starter.git
-cd tauri-carbon-starter
+git clone https://github.com/logue/fullerene-tauri-starter.git
+cd fullerene-tauri-starter
 ```
 
 ### フロントエンド依存関係のインストール
@@ -206,7 +206,7 @@ pnpm dev:tauri
 pnpm build:tauri
 ```
 
-## ステップ 8: プラットフォーム固有の考慮事項
+## ステップ8: プラットフォーム固有の考慮事項
 
 ### Apple Silicon (M1/M2/M3) Mac
 
@@ -301,24 +301,24 @@ security find-identity -v -p codesigning
 
 ここでカバーされていない問題が発生した場合：
 
-1. [Tauri Vue3 Appリポジトリ](https://github.com/logue/tauri-carbon-starter)で既知の問題を確認
+1. [Fullerene Tauri Appリポジトリ](https://github.com/logue/fullerene-tauri-starter)で既知の問題を確認
 2. macOS固有のガイダンスについて[Tauri v2ドキュメント](https://v2.tauri.app/start/prerequisites/)を確認
 3. 既存のGitHub Issueを検索するか、新しいIssueを作成
 
 ## 次のステップ
 
-Tauri Vue3 Appのビルドが成功したら：
+Fullerene Tauri Appのビルドが成功したら：
 
 1. **テストの実行**: `pnpm test`を実行してすべてが正しく動作することを確認
 2. **開発**: ホットリロードでの開発には`pnpm dev:tauri`を使用
 3. **カスタマイズ**: コードベースを探索して変更を加える
 4. **配布**: 配布可能なパッケージを作成するには`pnpm build:tauri`を使用
 
-これでmacOSでTauri Vue3 Appを開発およびビルドする準備が整いました！
+これでmacOSでFullerene Tauri Appを開発およびビルドする準備が整いました！
 
 ## Intel Mac向けビルド
 
-Apple Silicon Mac (M1/M2/M3) からIntel Mac (x86_64) 向けにクロスコンパイルする場合の手順です。
+Apple Silicon Mac (M1/M2/M3)からIntel Mac (x86_64)向けにクロスコンパイルする場合の手順です。
 
 ### 方法1: Universal Binary（推奨）
 

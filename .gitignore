@@ -30,8 +30,8 @@ crates/app-core/gen/schemas/
 dist/
 
 # Environment
-# .env holds public app metadata read by the build scripts, so it is committed.
-# Put machine-specific or secret values in .env.local instead.
+# Machine-specific or secret values. The public app metadata is in app.env.
+.env
 .env.*
 !.env.example
 

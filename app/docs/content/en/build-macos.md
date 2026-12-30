@@ -1,6 +1,6 @@
-# Build Tauri Vue3 App for macOS
+# Build Fullerene Tauri App for macOS
 
-This guide walks you through setting up the development environment and building Tauri Vue3 App on macOS systems.
+This guide walks you through setting up the development environment and building Fullerene Tauri App on macOS systems.
 
 ## Prerequisites
 
@@ -67,7 +67,7 @@ brew --version
 
 ## Step 3: Install Rust
 
-Tauri Vue3 App is built with Rust, so you'll need to install the Rust toolchain.
+Fullerene Tauri App is built with Rust, so you'll need to install the Rust toolchain.
 
 ### Install Rust via rustup
 
@@ -94,7 +94,7 @@ You should see version information for both `rustc` and `cargo`.
 
 ## Step 4: Install Node.js
 
-The frontend of Tauri Vue3 App is built with Vue.js and requires Node.js.
+The frontend of Fullerene Tauri App is built with Vue.js and requires Node.js.
 
 ### Install Node.js via Homebrew
 
@@ -111,7 +111,7 @@ npm --version
 
 ## Step 5: Install pnpm
 
-Tauri Vue3 App uses pnpm as its package manager for better performance and disk efficiency.
+Fullerene Tauri App uses pnpm as its package manager for better performance and disk efficiency.
 
 ### Install pnpm
 
@@ -150,7 +150,7 @@ source ~/.zshrc
 List the libraries in `vcpkg/packages.txt`, one per line, and run the script:
 
 ```bash
-cd ~/path/to/tauri-carbon-starter/crates/app-core
+cd ~/path/to/fullerene-tauri-starter/crates/app-core
 ./setup-vcpkg.sh
 ```
 
@@ -165,15 +165,15 @@ cd "$VCPKG_ROOT"
 ./vcpkg list
 ```
 
-## Step 7: Clone and Build Tauri Vue3 App
+## Step 7: Clone and Build Fullerene Tauri App
 
-Now you're ready to clone and build Tauri Vue3 App.
+Now you're ready to clone and build Fullerene Tauri App.
 
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/logue/tauri-carbon-starter.git
-cd tauri-carbon-starter
+git clone https://github.com/logue/fullerene-tauri-starter.git
+cd fullerene-tauri-starter
 ```
 
 ### Install Frontend Dependencies
@@ -301,20 +301,20 @@ security find-identity -v -p codesigning
 
 If you encounter issues not covered here:
 
-1. Check the [Tauri Vue3 App repository](https://github.com/logue/tauri-carbon-starter) for known issues
+1. Check the [Fullerene Tauri App repository](https://github.com/logue/fullerene-tauri-starter) for known issues
 2. Review the [Tauri v2 documentation](https://v2.tauri.app/start/prerequisites/) for macOS-specific guidance
 3. Search existing GitHub issues or create a new one
 
 ## Next Steps
 
-Once you have Tauri Vue3 App built successfully:
+Once you have Fullerene Tauri App built successfully:
 
 1. **Run Tests**: Execute `pnpm test` to ensure everything works correctly
 2. **Development**: Use `pnpm dev:tauri` for development with hot reloading
 3. **Customization**: Explore the codebase and make your modifications
 4. **Distribution**: Use `pnpm build:tauri` to create distributable packages
 
-You're now ready to develop and build Tauri Vue3 App on macOS!
+You're now ready to develop and build Fullerene Tauri App on macOS!
 
 ## Building for Intel Mac
 

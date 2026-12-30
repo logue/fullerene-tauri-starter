@@ -4,11 +4,11 @@ set -e
 # CI環境であることを明示（pnpmがTTYなしで動作するため）
 export CI=true
 
-# .envファイルから環境変数を読み込み
-if [ -f "/workspace/.env" ]; then
-    echo "📄 .envファイルを読み込み中..."
+# app.envファイルから環境変数を読み込み
+if [ -f "/workspace/app.env" ]; then
+    echo "📄 app.envファイルを読み込み中..."
     set -a
-    source /workspace/.env
+    source /workspace/app.env
     set +a
     echo "  VERSION=$VERSION"
     echo "  PROJECT_NAME=$PROJECT_NAME"

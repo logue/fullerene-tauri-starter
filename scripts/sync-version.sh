@@ -2,28 +2,28 @@
 set -e
 
 # バージョン同期スクリプト
-# .envファイルからVERSIONを読み込み、各設定ファイルに同期します
+# app.envファイルからVERSIONを読み込み、各設定ファイルに同期します
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 
 echo "🔄 プロジェクトバージョンを同期中..."
 
-# .envファイルが存在するかチェック
-ENV_FILE="$PROJECT_ROOT/.env"
+# app.envファイルが存在するかチェック
+ENV_FILE="$PROJECT_ROOT/app.env"
 if [ ! -f "$ENV_FILE" ]; then
-    echo "❌ .envファイルが見つかりません: $ENV_FILE"
+    echo "❌ app.envファイルが見つかりません: $ENV_FILE"
     exit 1
 fi
 
-# .envファイルを読み込み
-echo "📄 .envファイルを読み込み中..."
+# app.envファイルを読み込み
+echo "📄 app.envファイルを読み込み中..."
 set -a
 source "$ENV_FILE"
 set +a
 
 if [ -z "$VERSION" ]; then
-    echo "❌ VERSIONが.envファイルで定義されていません"
+    echo "❌ VERSIONがapp.envファイルで定義されていません"
     exit 1
 fi
 

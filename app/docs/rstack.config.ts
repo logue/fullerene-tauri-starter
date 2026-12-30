@@ -1,8 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { parseEnv } from 'node:util';
 
 import { define } from 'rstack';
-import { loadEnv } from 'rstack/app';
 
 import { pluginFullerene } from '@c60/rspress';
 import { remarkTreeCodeView } from '@c60/rspress/experimental/remark-tree-view';
@@ -10,13 +10,11 @@ import { remarkTreeCodeView } from '@c60/rspress/experimental/remark-tree-view';
 /** Resolves the file path of a package export. */
 const require = createRequire(import.meta.url);
 
-/** Values shared with the app through the root .env file. */
-const { parsed } = loadEnv({
-  cwd: fileURLToPath(new URL('../..', import.meta.url))
-});
+/** Application settings shared with the app through the root app.env file. */
+const appConfig = parseEnv(readFileSync(new URL('../../app.env', import.meta.url), 'utf-8'));
 
 /** Site title and top page title. */
-const title = parsed.DOCS_TITLE ?? parsed.PUBLIC_APP_NAME ?? 'Fullerene Tauri App';
+const title = appConfig.DOCS_TITLE ?? appConfig.PUBLIC_APP_NAME ?? 'Fullerene Tauri App';
 
 /**
  * Documentation site (Rspress).
@@ -30,7 +28,7 @@ define.doc({
   base: process.env.DOCS_BASE ?? '/',
   outDir: 'dist',
   title,
-  description: parsed.APP_DESCRIPTION,
+  description: appConfig.APP_DESCRIPTION,
   icon: '/favicon.ico',
   lang: 'en',
   locales: [
@@ -49,12 +47,12 @@ define.doc({
     globalComponents: [require.resolve('@c60/rspress/experimental/tree-code-view')]
   },
   themeConfig: {
-    socialLinks: parsed.PUBLIC_PROJECT_URL
+    socialLinks: appConfig.PUBLIC_PROJECT_URL
       ? [
           {
             icon: 'github',
             mode: 'link',
-            content: parsed.PUBLIC_PROJECT_URL
+            content: appConfig.PUBLIC_PROJECT_URL
           }
         ]
       : [],

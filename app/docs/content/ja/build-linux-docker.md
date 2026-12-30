@@ -6,7 +6,7 @@ Windows、macOS、LinuxからDocker経由でLinux向けのビルドを実行す�
 
 ### すべてのプラットフォーム共通
 
-- Docker Desktop または Docker Engine
+- Docker DesktopまたはDocker Engine
 - pnpm (v10.2.0以上)
 - 8GB以上のRAM（16GB推奨）
 - 20GB以上のディスク空き容量
@@ -84,13 +84,13 @@ pwsh .\scripts\build-linux-docker.ps1 -Target x64 -IncludeAppImage
 INCLUDE_APPIMAGE=true bash scripts/build-linux-docker.sh x64
 ```
 
-上記に加えて `target/.../bundle/appimage/` にAppImageが生成されます。
+上記に加えて`target/.../bundle/appimage/`にAppImageが生成されます。
 
 > **注意**: AppImageのビルドにはFUSEが必要で、Docker環境では制限があります。
 
 ## ⚙️ ビルド設定のカスタマイズ
 
-`.env` ファイルでビルド設定をカスタマイズできます：
+`.env`ファイルでビルド設定をカスタマイズできます。`.env.example`をコピーして作成してください（Gitの管理対象外です）：
 
 ```bash
 # Docker Build Settings
@@ -124,11 +124,11 @@ MAKEFLAGS=-j4
 ## ⚙️ 内部動作
 
 1. Dockerイメージの構築
-   - Rust + Debian Bookworm ベース
-   - Tauri の依存関係（WebKit2GTK、GTK3等）をインストール
-   - Node.js と pnpm をインストール
+   - Rust + Debian Bookwormベース
+   - Tauriの依存関係（WebKit2GTK、GTK3等）をインストール
+   - Node.jsとpnpmをインストール
 
-2. Docker コンテナ内で Tauri ビルドを実行
+2. Dockerコンテナ内でTauriビルドを実行
    - プロジェクトディレクトリをマウント
    - ターゲットアーキテクチャを指定してビルド
    - Dockerボリュームを使用したキャッシュ管理
@@ -170,45 +170,45 @@ MAKEFLAGS=-j4
 
 ```powershell
 # x86_64キャッシュをクリア
-docker volume rm tauri-vue3-cargo-cache-linux-amd64
-docker volume rm tauri-vue3-pnpm-cache-linux-amd64
-docker volume rm tauri-vue3-target-cache-linux-amd64
+docker volume rm c60-tauri-cargo-cache-linux-amd64
+docker volume rm c60-tauri-pnpm-cache-linux-amd64
+docker volume rm c60-tauri-target-cache-linux-amd64
 
 # ARM64キャッシュをクリア
-docker volume rm tauri-vue3-cargo-cache-linux-arm64
-docker volume rm tauri-vue3-pnpm-cache-linux-arm64
-docker volume rm tauri-vue3-target-cache-linux-arm64
+docker volume rm c60-tauri-cargo-cache-linux-arm64
+docker volume rm c60-tauri-pnpm-cache-linux-arm64
+docker volume rm c60-tauri-target-cache-linux-arm64
 ```
 
 #### macOS / Linux
 
 ```bash
 # x86_64キャッシュをクリア
-docker volume rm tauri-vue3-cargo-cache-linux-amd64
-docker volume rm tauri-vue3-pnpm-cache-linux-amd64
-docker volume rm tauri-vue3-target-cache-linux-amd64
+docker volume rm c60-tauri-cargo-cache-linux-amd64
+docker volume rm c60-tauri-pnpm-cache-linux-amd64
+docker volume rm c60-tauri-target-cache-linux-amd64
 
 # ARM64キャッシュをクリア
-docker volume rm tauri-vue3-cargo-cache-linux-arm64
-docker volume rm tauri-vue3-pnpm-cache-linux-arm64
-docker volume rm tauri-vue3-target-cache-linux-arm64
+docker volume rm c60-tauri-cargo-cache-linux-arm64
+docker volume rm c60-tauri-pnpm-cache-linux-arm64
+docker volume rm c60-tauri-target-cache-linux-arm64
 ```
 
-### Docker イメージのリビルド
+### Dockerイメージのリビルド
 
 ```bash
 # x86_64用
-docker build -f Dockerfile.linux-x64 -t tauri-vue3-linux-x64-builder --no-cache .
+docker build -f Dockerfile.linux-x64 -t c60-tauri-linux-x64-builder --no-cache .
 
 # ARM64用
-docker build -f Dockerfile.linux-arm64 -t tauri-vue3-linux-arm64-builder --no-cache .
+docker build -f Dockerfile.linux-arm64 -t c60-tauri-linux-arm64-builder --no-cache .
 ```
 
 ## 📝 注意事項
 
-- 初回ビルドは Docker イメージのビルドとダウンロードで時間がかかります（20-40分程度）
+- 初回ビルドはDockerイメージのビルドとダウンロードで時間がかかります（20-40分程度）
 - 2回目以降はキャッシュが利用されるため高速です（5-15分程度）
-- ARM64 向けビルドは x86_64 向けよりも時間がかかる場合があります
+- ARM64向けビルドはx86_64向けよりも時間がかかる場合があります
 - Windows環境ではWSL 2を使用することを推奨します
 
 ## 🎯 推奨配布形式

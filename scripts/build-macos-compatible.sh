@@ -8,15 +8,17 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-# .envファイルを読み込む
-if [ -f "$ROOT_DIR/.env" ]; then
-    echo "📄 .envファイルを読み込んでいます..."
+# app.envファイルを読み込む
+if [ -f "$ROOT_DIR/app.env" ]; then
+    echo "📄 app.envファイルを読み込んでいます..."
     set -a
-    source "$ROOT_DIR/.env"
+    source "$ROOT_DIR/app.env"
     set +a
 fi
 
-echo "🔨 Building Tauri Vue3 App for macOS with universal compatibility..."
+APP_NAME_KEBAB="${APP_NAME_KEBAB:-c60-tauri-app}"
+
+echo "🔨 Building ${PUBLIC_APP_NAME:-the app} for macOS with universal compatibility..."
 echo "Version: ${VERSION:-unknown}"
 
 # Clean previous builds
@@ -36,9 +38,9 @@ cargo build --release --target aarch64-apple-darwin
 
 # echo "📦 Creating universal binary..."
 # lipo -create \
-#   target/aarch64-apple-darwin/release/tauri-vue3-app \
-#   target/x86_64-apple-darwin/release/tauri-vue3-app \
-#   -output target/release/tauri-vue3-app-universal
+#   target/aarch64-apple-darwin/release/${APP_NAME_KEBAB} \
+#   target/x86_64-apple-darwin/release/${APP_NAME_KEBAB} \
+#   -output target/release/${APP_NAME_KEBAB}-universal
 
 echo "✅ Build complete!"
 echo "📍 Binary location: target/aarch64-apple-darwin/release/"
@@ -46,11 +48,11 @@ echo "📍 Binary location: target/aarch64-apple-darwin/release/"
 # Display binary info
 echo ""
 echo "🔍 Binary information:"
-file target/aarch64-apple-darwin/release/tauri-vue3-app
-ls -lh target/aarch64-apple-darwin/release/tauri-vue3-app
+file target/aarch64-apple-darwin/release/${APP_NAME_KEBAB}
+ls -lh target/aarch64-apple-darwin/release/${APP_NAME_KEBAB}
 
 echo ""
 echo "💡 To test on different Macs:"
 echo "   1. Copy the binary to the target Mac"
-echo "   2. Run: chmod +x tauri-vue3-app"
-echo "   3. Run: ./tauri-vue3-app"
+echo "   2. Run: chmod +x ${APP_NAME_KEBAB}"
+echo "   3. Run: ./${APP_NAME_KEBAB}"

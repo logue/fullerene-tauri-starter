@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Update version across package.json, tauri.conf.json, and Cargo.toml from .env
+# Update version across package.json, tauri.conf.json, and Cargo.toml from app.env
 
 set -e
 
-ENV_PATH="${1:-.env}"
+ENV_PATH="${1:-app.env}"
 
 echo "📖 Reading version from .env..."
 
-# Read version from .env
+# Read version from app.env
 if [[ ! -f "$ENV_PATH" ]]; then
-    echo "❌ Error: .env file not found at $ENV_PATH"
+    echo "❌ Error: app.env file not found at $ENV_PATH"
     exit 1
 fi
 
@@ -17,7 +17,7 @@ VERSION=$(grep "^VERSION=" "$ENV_PATH" | cut -d'=' -f2 | tr -d ' \r\n')
 APP_IDENTIFIER=$(grep "^APP_IDENTIFIER=" "$ENV_PATH" | cut -d'=' -f2 | tr -d ' \r\n')
 
 if [[ -z "$VERSION" ]]; then
-    echo "❌ Error: VERSION not found in .env"
+    echo "❌ Error: VERSION not found in app.env"
     exit 1
 fi
 

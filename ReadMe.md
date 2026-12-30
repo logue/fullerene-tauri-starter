@@ -109,17 +109,17 @@ The install scripts of the Carbon packages only send usage data to IBM Telemetry
 
 ### 1. Configure Application Settings
 
-Edit `.env` file to customize your application:
+Edit `app.env` to customize your application. It is committed, so keep secrets out of it:
 
 ```bash
 # Application Information
-PUBLIC_APP_NAME=Your App Name
+PUBLIC_APP_NAME="Your App Name"
 APP_NAME_KEBAB=your-app-name
-APP_DESCRIPTION=Your app description
-APP_SUMMARY=Short summary
+APP_DESCRIPTION="Your app description"
+APP_SUMMARY="Short summary"
 
 # Author Information
-AUTHOR_NAME=Your Name
+AUTHOR_NAME="Your Name"
 AUTHOR_EMAIL=your@email.com
 
 # GitHub Repository
@@ -132,16 +132,18 @@ HOMEPAGE_URL=https://yourdomain.com
 DOCS_URL=https://yourdomain.com/docs
 ```
 
+Settings of your own machine, such as the Docker build limits, go in `.env`, which Git ignores. Copy `.env.example` to start.
+
 ### 2. Update Package Metadata
 
-The build scripts automatically generate package files from `.env`:
+The build scripts automatically generate package files from `app.env`:
 
 - Chocolatey: `.choco/app.nuspec.template` → `.choco/{APP_NAME_KEBAB}.nuspec`
 - Homebrew: `.homebrew/app.rb.template` → `.homebrew/{APP_NAME_KEBAB}.rb`
 
 ### 3. Synchronize Version Numbers
 
-After changing `VERSION` in `.env`, run the version sync script to update all configuration files:
+After changing `VERSION` in `app.env`, run the version sync script to update all configuration files:
 
 **Windows (PowerShell):**
 
@@ -194,7 +196,7 @@ This will automatically update:
 │        └─ lib.rs           # Public exports
 ├─ scripts/                  # Utility scripts (version sync, etc.)
 ├─ vcpkg/                    # C/C++ libraries to install with vcpkg
-├─ .env                      # App configuration
+├─ app.env                   # App configuration
 └─ ReadMe.md                 # Project overview
 ```
 

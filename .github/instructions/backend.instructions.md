@@ -13,7 +13,7 @@ applyTo: 'crates/app-core/src/**'
 ```rust
 // command.rs
 use tauri::AppHandle;
-use tauri_vue3_app_lib::{send_log_with_handle, LogLevel};
+use c60_tauri_app_lib::{send_log_with_handle, LogLevel};
 
 #[tauri::command]
 pub async fn my_command(app: AppHandle, param: String) -> Result<String, String> {
@@ -35,7 +35,7 @@ Tauri commands **must** return `Result<T, String>`.
 Always use `send_log_with_handle` from `lib.rs`:
 
 ```rust
-use tauri_vue3_app_lib::{send_log_with_handle, LogLevel};
+use c60_tauri_app_lib::{send_log_with_handle, LogLevel};
 
 send_log_with_handle(&app, LogLevel::Info, "Processing started");
 send_log_with_handle(&app, LogLevel::Warn, "Unexpected state");
@@ -97,6 +97,6 @@ macOS-specific crates (`cocoa`, `core-foundation`, etc.) are already in `Cargo.t
 
 ## Cargo / Version Management
 
-**Never edit `Cargo.toml` version directly.** Version is sourced from `.env` and synced via `scripts/sync-version.sh`.
+**Never edit `Cargo.toml` version directly.** Version is sourced from `app.env` and synced via `scripts/sync-version.sh`.
 
 This is a template project — keep `Cargo.toml` dependencies generic; downstream projects add their own crates.

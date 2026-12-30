@@ -2,9 +2,9 @@
 
 ## 前提
 
-- Node.js と pnpm
+- Node.jsとpnpm
 - Rust toolchain
-- OS に応じた Tauri ビルド要件
+- OSに応じたTauriビルド要件
 
 ## 依存関係のインストール
 
