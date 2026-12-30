@@ -1,12 +1,28 @@
-# vcpkg setup script for Windows
-# Edit this script to define your own static-link libraries via vcpkg
+# Installs the C/C++ libraries listed in vcpkg/packages.txt (Windows).
+#
+# Usage: .\setup-vcpkg.ps1 [-Triplet arm64-windows-static-release]
 
 param(
     [string]$VcpkgRoot = $env:VCPKG_ROOT,
     [string]$Triplet = "x64-windows-static-release"
 )
 
-Write-Host "=== vcpkg Static Link Setup Template ===" -ForegroundColor Cyan
+$projectRoot = Resolve-Path (Join-Path $PSScriptRoot "..\..")
+
+# Ports to install, without comments and blank lines
+$packages = @(Get-Content (Join-Path $projectRoot "vcpkg\packages.txt") |
+    ForEach-Object { ($_ -replace '#.*$', '').Trim() } |
+    Where-Object { $_ })
+
+if ($packages.Count -eq 0) {
+    Write-Host "No libraries are listed in vcpkg\packages.txt; nothing to install." -ForegroundColor Green
+    exit 0
+}
+
+# GitHub Actions runners provide VCPKG_INSTALLATION_ROOT
+if (-not $VcpkgRoot) { $VcpkgRoot = $env:VCPKG_INSTALLATION_ROOT }
+
+Write-Host "=== vcpkg Setup ===" -ForegroundColor Cyan
 
 # Check if vcpkg is installed
 if (-not $VcpkgRoot) {
@@ -29,15 +45,25 @@ Write-Host "Found vcpkg at: $vcpkgExe" -ForegroundColor Green
 Write-Host "Using triplet: $Triplet" -ForegroundColor Green
 Write-Host ""
 
-Write-Host "This script is a template for static-link setup via vcpkg." -ForegroundColor Green
-Write-Host "Update the install target(s) in this script to use any library you need." -ForegroundColor Green
-Write-Host ""
-Write-Host "Example:" -ForegroundColor Cyan
-Write-Host "  $vcpkgExe install <package>:$Triplet" -ForegroundColor Cyan
-Write-Host "  $vcpkgExe install libpng:$Triplet" -ForegroundColor Cyan
+# The `vcpkg` crate reads only %VCPKG_ROOT%\installed, so use classic mode.
+& $vcpkgExe install --classic `
+    "--vcpkg-root=$VcpkgRoot" `
+    "--triplet=$Triplet" `
+    "--overlay-triplets=$(Join-Path $projectRoot 'vcpkg\triplets')" `
+    $packages
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+# Applies to builds started from this PowerShell session
+$env:VCPKG_ROOT = $VcpkgRoot
+$env:VCPKGRS_TRIPLET = $Triplet
+
+# Pass the settings on to later steps in GitHub Actions
+if ($env:GITHUB_ENV) {
+    Add-Content $env:GITHUB_ENV "VCPKG_ROOT=$VcpkgRoot"
+    Add-Content $env:GITHUB_ENV "VCPKGRS_TRIPLET=$Triplet"
+}
 
 Write-Host "=== Setup Complete ===" -ForegroundColor Cyan
-Write-Host "You can now build the project with:" -ForegroundColor Green
-Write-Host "  cargo build --release" -ForegroundColor Green
-Write-Host ""
-Write-Host "Note: Make sure VCPKG_ROOT environment variable is set in your shell" -ForegroundColor Yellow
+Write-Host "To build from another session, set these variables first:" -ForegroundColor Yellow
+Write-Host "  `$env:VCPKG_ROOT = `"$VcpkgRoot`"" -ForegroundColor Yellow
+Write-Host "  `$env:VCPKGRS_TRIPLET = `"$Triplet`"" -ForegroundColor Yellow

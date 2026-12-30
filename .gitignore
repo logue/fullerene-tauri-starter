@@ -25,6 +25,7 @@ test-results/
 
 # Production / Build output
 target/
+vcpkg_installed/
 crates/app-core/gen/schemas/
 dist/
 

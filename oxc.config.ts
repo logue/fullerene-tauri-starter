@@ -29,6 +29,7 @@ const ignorePatterns = [
   '**/dist/**',
   '**/storybook-static/**',
   '**/target/**',
+  '**/vcpkg_installed/**',
   // Wrangler
   '**/worker-configuration.d.ts',
   // Node modules

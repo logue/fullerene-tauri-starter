@@ -167,7 +167,7 @@ This will automatically update:
 2. Customize `app/ui/src/components/MainContent.vue` with your own logic
 3. Add your own Tauri commands in `crates/app-core/src/command.rs`
 4. Update localization files in `app/ui/src/locales/`
-5. Edit `crates/app-core/setup-vcpkg.sh` and `crates/app-core/setup-vcpkg.ps1` to statically link any vcpkg libraries your app needs
+5. If your app needs C/C++ libraries, list them in `vcpkg/packages.txt` and run `crates/app-core/setup-vcpkg.sh` (`setup-vcpkg.ps1` on Windows) to install them with vcpkg
 
 ## Project Structure
 
@@ -193,6 +193,7 @@ This will automatically update:
 │        ├─ logging.rs       # Logging helpers
 │        └─ lib.rs           # Public exports
 ├─ scripts/                  # Utility scripts (version sync, etc.)
+├─ vcpkg/                    # C/C++ libraries to install with vcpkg
 ├─ .env                      # App configuration
 └─ ReadMe.md                 # Project overview
 ```

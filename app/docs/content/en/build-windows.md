@@ -244,6 +244,8 @@ You can build Linux packages (.deb, .rpm) from Windows using Docker.
 
 ## 8. Set Up vcpkg
 
+Needed only if the app uses C/C++ libraries. Skip steps 8 and 9 while `vcpkg/packages.txt` lists none.
+
 1. Clone the vcpkg repository:
 
    ```powershell
@@ -268,45 +270,25 @@ You can build Linux packages (.deb, .rpm) from Windows using Docker.
 
 ## 9. Install Dependencies
 
-### Create Release Triplet
-
-vcpkg's default triplet includes debug symbols which cause link errors with Rust release builds. Create a custom triplet:
-
-```powershell
-@"
-set(VCPKG_TARGET_ARCHITECTURE x64)
-set(VCPKG_CRT_LINKAGE static)
-set(VCPKG_LIBRARY_LINKAGE static)
-set(VCPKG_BUILD_TYPE release)
-"@ | Out-File -Encoding utf8 C:\vcpkg\triplets\x64-windows-static-release.cmake
-```
-
-### Install Dependencies
-
-> **Note:** `crates/app-core/setup-vcpkg.ps1` is a static-link setup template. Edit the install target(s) in the script to link any libraries you need.
-
-Use the automated installation script (recommended):
+List the libraries in `vcpkg/packages.txt`, one per line, and run the script:
 
 ```powershell
 cd tauri-carbon-starter\crates\app-core
 .\setup-vcpkg.ps1
 ```
 
-Or install manually:
+The triplet is `x64-windows-static-release`. vcpkg's default triplets also build debug libraries, which cause link errors in Rust release builds, so `vcpkg/triplets/` has triplets that build only the release version.
+
+The script sets `VCPKG_ROOT` and `VCPKGRS_TRIPLET` in the PowerShell session that runs it. To build from another session, set the triplet first:
 
 ```powershell
-cd C:\vcpkg
-
-# Example install with x64-windows-static-release triplet (release-only)
-.\vcpkg install <package>:x64-windows-static-release
+$env:VCPKGRS_TRIPLET = "x64-windows-static-release"
 ```
-
-Installed libraries depend on what you define in `crates/app-core/setup-vcpkg.ps1`.
 
 Verify installation:
 
 ```powershell
-.\vcpkg list | Select-String "jxl|webp|openjpeg|jpeg|lcms"
+& "$env:VCPKG_ROOT\vcpkg.exe" list
 ```
 
 ## 10. Build the Application
@@ -351,24 +333,9 @@ rustup target add aarch64-pc-windows-msvc
 
 ### 2. Install vcpkg Dependencies for Arm64
 
-Create release triplet for Arm64 (if not already done):
-
 ```powershell
-@"
-set(VCPKG_TARGET_ARCHITECTURE arm64)
-set(VCPKG_CRT_LINKAGE static)
-set(VCPKG_LIBRARY_LINKAGE static)
-set(VCPKG_BUILD_TYPE release)
-"@ | Out-File -Encoding utf8 C:\vcpkg\triplets\arm64-windows-static-release.cmake
-```
-
-Install dependencies:
-
-```powershell
-cd C:\vcpkg
-
-# Example install with arm64-windows-static-release triplet
-.\vcpkg install <package>:arm64-windows-static-release
+cd crates\app-core
+.\setup-vcpkg.ps1 -Triplet arm64-windows-static-release
 ```
 
 ### 3. Build for Arm64

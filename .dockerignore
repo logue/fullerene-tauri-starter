@@ -8,6 +8,7 @@ dist
 .output
 app/ui/dist
 target
+vcpkg_installed
 
 # IDE
 .vscode
