@@ -9,6 +9,6 @@ import { define } from 'rstack';
  * @see {@link https://rstack.rs/guide/git-hooks | Git Hooks}
  */
 define.staged({
-  '*.{js,ts,vue,mjs,cjs,mts,cts}': ['oxlint --fix', 'oxfmt'],
-  '*.{json,jsonc,md,mdx,css,scss,html,yml,yaml}': 'oxfmt'
+  '*.{js,ts,vue,mjs,cjs,mts,cts}': ['oxlint -c oxc.config.ts --fix', 'oxfmt -c oxc.config.ts'],
+  '*.{json,jsonc,md,mdx,css,scss,html,yml,yaml,toml}': 'oxfmt -c oxc.config.ts'
 });

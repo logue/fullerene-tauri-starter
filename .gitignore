@@ -14,8 +14,8 @@ node_modules/
 .data/
 .mf/
 .pnpm/crates/
-.rstack/
-!.rstack/hooks/
+**/.rstack/*
+!/.rstack/hooks/
 
 # Test Report
 coverage/

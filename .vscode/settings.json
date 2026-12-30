@@ -8,7 +8,9 @@
   "js/ts.reportStyleChecksAsWarnings": false,
   "js/ts.tsdk.path": "node_modules/typescript",
   "js/ts.updateImportsOnFileMove.enabled": "always",
+  "oxc.configPath": "oxc.config.ts",
   "oxc.disableNestedConfig": true,
+  "oxc.fmt.configPath": "oxc.config.ts",
   "[javascript]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
@@ -27,7 +29,16 @@
   "[vue]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
+  "[json]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
   "[jsonc]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[toml]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   }
 }
