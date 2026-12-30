@@ -5,13 +5,13 @@ app:
 menu:
   file: ファイル
   open: 開く
-  save: '保存'
-  quit: '終了'
-  edit: '編集'
-  preferences: '環境設定'
-  view: '表示'
-  help: 'ヘルプ'
-  about: 'について'
+  save: 保存
+  quit: 終了
+  edit: 編集
+  preferences: 初期設定
+  view: 表示
+  help: ヘルプ
+  about: このアプリについて
   documentation: ドキュメント
 
 message:
@@ -42,9 +42,9 @@ button:
 label:
   input: 入力
   output: 出力
-  settings: '設定'
-  language: '言語'
-  theme: 'テーマ'
+  settings: 設定
+  language: 言語
+  theme: テーマ
 
 theme:
   light: ライト
