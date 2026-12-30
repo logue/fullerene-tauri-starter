@@ -37,11 +37,15 @@
     "lint:oxlint": "oxlint -c oxc.config.ts --fix",
     "lint:oxfmt": "oxfmt -c oxc.config.ts",
     "check": "oxlint -c oxc.config.ts && oxfmt -c oxc.config.ts --check",
-    "test": "pnpm --filter tauri-ui test",
+    "test": "run-p test:ui test:scripts",
+    "test:ui": "pnpm --filter tauri-ui test",
+    "test:scripts": "node --test \"scripts/*.test.ts\"",
     "test:watch": "pnpm --filter tauri-ui test:watch",
     "preview": "pnpm --filter tauri-ui preview",
     "preview:docs": "pnpm --filter tauri-docs preview",
-    "type-check": "pnpm --filter tauri-ui type-check",
+    "type-check": "run-p type-check:*",
+    "type-check:ui": "pnpm --filter tauri-ui type-check",
+    "type-check:scripts": "tsc -p scripts/tsconfig.json",
     "tauri": "pnpm --filter tauri-ui tauri",
     "skills:install": "pnpm dlx skills@1.12.2 install --frozen-lockfile",
     "skills:check": "pnpm dlx skills@1.12.2 check",
@@ -49,6 +53,9 @@
     "prepare": "rs hooks"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@tsconfig/node-lts": "^26.0.1",
+    "@types/node": "^26.6.12",
     "annealer": "^0.5.0",
     "npm-run-all2": "^9.1.0",
     "oxfmt": "^0.85.0",
@@ -56,7 +63,8 @@
     "oxlint-tsgolint": "^7.1.2000",
     "rimraf": "^6.1.7",
     "rstack": "^0.10.3",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "zod": "^4.6.7"
   },
   "engines": {
     "node": ">=24",

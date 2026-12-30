@@ -75,3 +75,14 @@ The UI uses the official `@carbon/web-components` as custom elements. Do not add
 - Events are `cds-*` custom events, such as `@cds-modal-closed`. `v-model` works on `cds-textarea` and `cds-text-input`.
 - Icons: import from `@carbon/icons/es/<name>/<size>.js` and render with `<cds-icon>`.
 - Style with Carbon tokens (`var(--cds-*)` or `@carbon/styles/scss/*`), not literal colors or sizes. Shadow DOM internals can only be styled through tokens and `::part()`.
+
+## Translation Workflow
+
+When adding or changing UI strings (`app/ui/src/locales/`, `<i18n>` blocks) or documentation (`app/docs/content/`), use the `translation-guard` MCP server:
+
+1. Call `get_translation_context` with the source text to get the rules and matching terms from `TRANSLATION.md`.
+2. Translate by those rules. In particular, tell actions, states and results apart.
+3. Keep each sentence in one key, with placeholders for values. Never assemble a sentence from several keys or by concatenation; merge such keys if you find them.
+4. Before saving, run `lint_translation` and fix what it reports. It does not check the meaning.
+
+If the server is unavailable, read `TRANSLATION.md` instead, and `translation/<locale>.md` if it exists. Add a term there when a word needs a fixed translation.

@@ -40,6 +40,12 @@ const { t } = useI18n();
 t('mySection.myKey');
 ```
 
+Never assemble a sentence from several keys or by concatenation. Use one key with placeholders, plural forms, or `<i18n-t>` for markup inside the sentence (see "One Sentence, One Key" in `TRANSLATION.md`):
+
+```typescript
+t('apples', { count }, count); // en: 'There is one apple. | There are {count} apples.'
+```
+
 Add the keys for both locales before committing.
 
 ## Tauri API Calls
