@@ -1,6 +1,6 @@
-# Linux用Tauri Vue3 Appのビルド
+# Linux用Fullerene Tauri Appのビルド
 
-このガイドでは、Ubuntu 24.04 LTS（および類似のDebianベースディストリビューション）での開発環境のセットアップとTauri Vue3 Appのビルド手順を説明します。
+このガイドでは、Ubuntu 24.04 LTS（および類似のDebianベースディストリビューション）での開発環境のセットアップとFullerene Tauri Appのビルド手順を説明します。
 
 ## 前提条件
 
@@ -58,7 +58,7 @@ GCCバージョン13.x以降が表示されます。
 
 ## ステップ 3: Rustのインストール
 
-Tauri Vue3 AppはRustで構築されているため、Rustツールチェインをインストールする必要があります。
+Fullerene Tauri AppはRustで構築されているため、Rustツールチェインをインストールする必要があります。
 
 ### rustup経由でRustをインストール
 
@@ -92,7 +92,7 @@ cargo --version
 
 ## ステップ 4: Node.jsのインストール
 
-Tauri Vue3 AppのフロントエンドはVue.jsで構築されており、Node.jsが必要です。
+Fullerene Tauri AppのフロントエンドはVue.jsで構築されており、Node.jsが必要です。
 
 ### NodeSourceリポジトリ経由でNode.jsをインストール
 
@@ -113,7 +113,7 @@ Node.jsバージョン22.x以降が表示されます。
 
 ## ステップ 5: pnpmのインストール
 
-Tauri Vue3 Appは、パフォーマンスとディスク効率を向上させるためにpnpmをパッケージマネージャーとして使用します。
+Fullerene Tauri Appは、パフォーマンスとディスク効率を向上させるためにpnpmをパッケージマネージャーとして使用します。
 
 ### pnpmのインストール
 
@@ -159,7 +159,7 @@ source ~/.bashrc
 必要なライブラリを `vcpkg/packages.txt` に1行に1つずつ書き、スクリプトを実行します：
 
 ```bash
-cd ~/path/to/tauri-carbon-starter/crates/app-core
+cd ~/path/to/fullerene-tauri-starter/crates/app-core
 ./setup-vcpkg.sh
 ```
 
@@ -174,15 +174,15 @@ cd "$VCPKG_ROOT"
 ./vcpkg list
 ```
 
-## ステップ 7: Tauri Vue3 Appのクローンとビルド
+## ステップ 7: Fullerene Tauri Appのクローンとビルド
 
-これでTauri Vue3 Appをクローンしてビルドする準備が整いました。
+これでFullerene Tauri Appをクローンしてビルドする準備が整いました。
 
 ### リポジトリのクローン
 
 ```bash
-git clone https://github.com/logue/tauri-carbon-starter.git
-cd tauri-carbon-starter
+git clone https://github.com/logue/fullerene-tauri-starter.git
+cd fullerene-tauri-starter
 ```
 
 ### フロントエンド依存関係のインストール
@@ -327,17 +327,17 @@ sudo apt install -y intel-media-va-driver
 
 ここでカバーされていない問題が発生した場合：
 
-1. [Tauri Vue3 Appリポジトリ](https://github.com/logue/tauri-carbon-starter)で既知の問題を確認
+1. [Fullerene Tauri Appリポジトリ](https://github.com/logue/fullerene-tauri-starter)で既知の問題を確認
 2. Linux固有のガイダンスについて[Tauri v2ドキュメント](https://v2.tauri.app/start/prerequisites/)を確認
 3. 既存のGitHub Issueを検索するか、新しいIssueを作成
 
 ## 次のステップ
 
-Tauri Vue3 Appのビルドが成功したら：
+Fullerene Tauri Appのビルドが成功したら：
 
 1. **テストの実行**: `pnpm test`を実行してすべてが正しく動作することを確認
 2. **開発**: ホットリロードでの開発には`pnpm dev:tauri`を使用
 3. **カスタマイズ**: コードベースを探索して変更を加える
 4. **配布**: 配布可能なパッケージを作成するには`pnpm build:tauri`を使用
 
-これでLinuxでTauri Vue3 Appを開発およびビルドする準備が整いました！
+これでLinuxでFullerene Tauri Appを開発およびビルドする準備が整いました！

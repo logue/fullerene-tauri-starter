@@ -47,8 +47,8 @@ const main = () => {
   const env = readAppConfig();
 
   const version = env.VERSION ?? '0.0.0';
-  const identifier = env.APP_IDENTIFIER ?? 'com.tauri.vue3.app';
-  const appName = env.PUBLIC_APP_NAME ?? 'Tauri Vue3 App';
+  const identifier = env.APP_IDENTIFIER ?? 'dev.logue.c60-tauri-app';
+  const appName = env.PUBLIC_APP_NAME ?? 'Fullerene Tauri App';
   const summary = env.APP_SUMMARY ?? 'Modern desktop application template';
   const description =
     env.APP_DESCRIPTION ?? 'A modern desktop application built with Tauri v2 and Vue 3';
@@ -76,6 +76,9 @@ const main = () => {
     tauriConfig.bundle.longDescription = description;
     if (typeof tauriConfig.bundle.publisher !== 'string' || !tauriConfig.bundle.publisher.trim()) {
       tauriConfig.bundle.publisher = env.AUTHOR_NAME ?? 'Your Name';
+    }
+    if (tauriConfig.bundle.macOS) {
+      tauriConfig.bundle.macOS.bundleName = appName;
     }
   }
 

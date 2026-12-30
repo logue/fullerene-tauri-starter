@@ -172,38 +172,38 @@ MAKEFLAGS=-j4
 
 ```powershell
 # Clear x86_64 cache
-docker volume rm tauri-vue3-cargo-cache-linux-amd64
-docker volume rm tauri-vue3-pnpm-cache-linux-amd64
-docker volume rm tauri-vue3-target-cache-linux-amd64
+docker volume rm c60-tauri-cargo-cache-linux-amd64
+docker volume rm c60-tauri-pnpm-cache-linux-amd64
+docker volume rm c60-tauri-target-cache-linux-amd64
 
 # Clear ARM64 cache
-docker volume rm tauri-vue3-cargo-cache-linux-arm64
-docker volume rm tauri-vue3-pnpm-cache-linux-arm64
-docker volume rm tauri-vue3-target-cache-linux-arm64
+docker volume rm c60-tauri-cargo-cache-linux-arm64
+docker volume rm c60-tauri-pnpm-cache-linux-arm64
+docker volume rm c60-tauri-target-cache-linux-arm64
 ```
 
 #### macOS / Linux
 
 ```bash
 # Clear x86_64 cache
-docker volume rm tauri-vue3-cargo-cache-linux-amd64
-docker volume rm tauri-vue3-pnpm-cache-linux-amd64
-docker volume rm tauri-vue3-target-cache-linux-amd64
+docker volume rm c60-tauri-cargo-cache-linux-amd64
+docker volume rm c60-tauri-pnpm-cache-linux-amd64
+docker volume rm c60-tauri-target-cache-linux-amd64
 
 # Clear ARM64 cache
-docker volume rm tauri-vue3-cargo-cache-linux-arm64
-docker volume rm tauri-vue3-pnpm-cache-linux-arm64
-docker volume rm tauri-vue3-target-cache-linux-arm64
+docker volume rm c60-tauri-cargo-cache-linux-arm64
+docker volume rm c60-tauri-pnpm-cache-linux-arm64
+docker volume rm c60-tauri-target-cache-linux-arm64
 ```
 
 ### Rebuild Docker Image
 
 ```bash
 # For x86_64
-docker build -f Dockerfile.linux-x64 -t tauri-vue3-linux-x64-builder --no-cache .
+docker build -f Dockerfile.linux-x64 -t c60-tauri-linux-x64-builder --no-cache .
 
 # For ARM64
-docker build -f Dockerfile.linux-arm64 -t tauri-vue3-linux-arm64-builder --no-cache .
+docker build -f Dockerfile.linux-arm64 -t c60-tauri-linux-arm64-builder --no-cache .
 ```
 
 ## 📝 Notes

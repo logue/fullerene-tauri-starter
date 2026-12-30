@@ -1,6 +1,6 @@
 # Publishing Packages
 
-This guide explains how to publish Tauri Vue3 App to Chocolatey and Homebrew.
+This guide explains how to publish Fullerene Tauri App to Chocolatey and Homebrew.
 
 ## Prerequisites
 

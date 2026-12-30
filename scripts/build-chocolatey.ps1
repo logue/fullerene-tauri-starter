@@ -34,7 +34,7 @@ if ([string]::IsNullOrEmpty($Version)) {
 
 # APP_NAME_KEBABが設定されていない場合はデフォルト値を使用
 if (-not (Get-Variable -Name "APP_NAME_KEBAB" -ErrorAction SilentlyContinue)) {
-    $APP_NAME_KEBAB = "tauri-vue3-app"
+    $APP_NAME_KEBAB = "c60-tauri-app"
 }
 
 Write-Host "=== Chocolatey Package Generation ===" -ForegroundColor Cyan

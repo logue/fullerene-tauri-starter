@@ -1,6 +1,6 @@
 # パッケージの公開
 
-このガイドでは、Tauri Vue3 AppをChocolateyとHomebrewに公開する方法を説明します。
+このガイドでは、Fullerene Tauri AppをChocolateyとHomebrewに公開する方法を説明します。
 
 ## 前提条件
 

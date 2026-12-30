@@ -170,38 +170,38 @@ MAKEFLAGS=-j4
 
 ```powershell
 # x86_64キャッシュをクリア
-docker volume rm tauri-vue3-cargo-cache-linux-amd64
-docker volume rm tauri-vue3-pnpm-cache-linux-amd64
-docker volume rm tauri-vue3-target-cache-linux-amd64
+docker volume rm c60-tauri-cargo-cache-linux-amd64
+docker volume rm c60-tauri-pnpm-cache-linux-amd64
+docker volume rm c60-tauri-target-cache-linux-amd64
 
 # ARM64キャッシュをクリア
-docker volume rm tauri-vue3-cargo-cache-linux-arm64
-docker volume rm tauri-vue3-pnpm-cache-linux-arm64
-docker volume rm tauri-vue3-target-cache-linux-arm64
+docker volume rm c60-tauri-cargo-cache-linux-arm64
+docker volume rm c60-tauri-pnpm-cache-linux-arm64
+docker volume rm c60-tauri-target-cache-linux-arm64
 ```
 
 #### macOS / Linux
 
 ```bash
 # x86_64キャッシュをクリア
-docker volume rm tauri-vue3-cargo-cache-linux-amd64
-docker volume rm tauri-vue3-pnpm-cache-linux-amd64
-docker volume rm tauri-vue3-target-cache-linux-amd64
+docker volume rm c60-tauri-cargo-cache-linux-amd64
+docker volume rm c60-tauri-pnpm-cache-linux-amd64
+docker volume rm c60-tauri-target-cache-linux-amd64
 
 # ARM64キャッシュをクリア
-docker volume rm tauri-vue3-cargo-cache-linux-arm64
-docker volume rm tauri-vue3-pnpm-cache-linux-arm64
-docker volume rm tauri-vue3-target-cache-linux-arm64
+docker volume rm c60-tauri-cargo-cache-linux-arm64
+docker volume rm c60-tauri-pnpm-cache-linux-arm64
+docker volume rm c60-tauri-target-cache-linux-arm64
 ```
 
 ### Docker イメージのリビルド
 
 ```bash
 # x86_64用
-docker build -f Dockerfile.linux-x64 -t tauri-vue3-linux-x64-builder --no-cache .
+docker build -f Dockerfile.linux-x64 -t c60-tauri-linux-x64-builder --no-cache .
 
 # ARM64用
-docker build -f Dockerfile.linux-arm64 -t tauri-vue3-linux-arm64-builder --no-cache .
+docker build -f Dockerfile.linux-arm64 -t c60-tauri-linux-arm64-builder --no-cache .
 ```
 
 ## 📝 注意事項

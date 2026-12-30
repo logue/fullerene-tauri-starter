@@ -3,7 +3,7 @@
 //! This module contains all Tauri commands that can be invoked from the frontend.
 
 use tauri::AppHandle;
-use tauri_vue3_app_lib::{send_log_with_handle, LogLevel};
+use c60_tauri_app_lib::{send_log_with_handle, LogLevel};
 
 /// Example command: Echo back the input message
 ///

@@ -2,7 +2,7 @@
   "name": "@c60/tauri-starter",
   "private": true,
   "description": "A modern desktop application template built with Tauri v2, Vue 3, Carbon and Rstack",
-  "homepage": "https://github.com/logue/tauri-carbon-starter",
+  "homepage": "https://github.com/logue/fullerene-tauri-starter",
   "license": "MIT",
   "author": {
     "name": "Logue",
@@ -11,7 +11,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git@github.com:logue/tauri-carbon-starter.git"
+    "url": "git@github.com:logue/fullerene-tauri-starter.git"
   },
   "workspaces": [
     "app/*"

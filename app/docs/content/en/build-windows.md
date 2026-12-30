@@ -1,6 +1,6 @@
 # Windows Build Environment Setup
 
-This guide walks you through setting up the development environment for building Tauri Vue3 App on Windows.
+This guide walks you through setting up the development environment for building Fullerene Tauri App on Windows.
 
 ## Choose Your Build Method
 
@@ -37,8 +37,8 @@ You can build Linux packages (.deb, .rpm) from Windows using Docker.
 3. **Clone the Project**
 
    ```powershell
-   git clone https://github.com/logue/tauri-carbon-starter.git
-   cd tauri-carbon-starter
+   git clone https://github.com/logue/fullerene-tauri-starter.git
+   cd fullerene-tauri-starter
    ```
 
 4. **Build Linux Packages**
@@ -91,20 +91,20 @@ You can build Linux packages (.deb, .rpm) from Windows using Docker.
 3. **Clone the Project**
 
    ```powershell
-   git clone https://github.com/logue/tauri-carbon-starter.git
-   cd tauri-carbon-starter
+   git clone https://github.com/logue/fullerene-tauri-starter.git
+   cd fullerene-tauri-starter
    ```
 
 4. **Build Docker Image** (first time only, takes 30-60 minutes)
 
    ```powershell
-   docker build -f Dockerfile.windows-x64 -t tauri-vue3-windows-builder .
+   docker build -f Dockerfile.windows-x64 -t c60-tauri-windows-builder .
    ```
 
 5. **Build the Application**
 
    ```powershell
-   docker run --rm -v ${PWD}:C:\workspace tauri-vue3-windows-builder
+   docker run --rm -v ${PWD}:C:\workspace c60-tauri-windows-builder
    ```
 
 6. **Check Build Artifacts**
@@ -158,8 +158,8 @@ You can build Linux packages (.deb, .rpm) from Windows using Docker.
 1. Clone the project from GitHub and navigate to the project directory:
 
    ```powershell
-   git clone https://github.com/logue/tauri-carbon-starter.git
-   cd tauri-carbon-starter
+   git clone https://github.com/logue/fullerene-tauri-starter.git
+   cd fullerene-tauri-starter
    ```
 
 ## 4. Install Visual Studio Community 2022
@@ -273,7 +273,7 @@ Needed only if the app uses C/C++ libraries. Skip steps 8 and 9 while `vcpkg/pac
 List the libraries in `vcpkg/packages.txt`, one per line, and run the script:
 
 ```powershell
-cd tauri-carbon-starter\crates\app-core
+cd fullerene-tauri-starter\crates\app-core
 .\setup-vcpkg.ps1
 ```
 
@@ -341,7 +341,7 @@ cd crates\app-core
 ### 3. Build for Arm64
 
 ```powershell
-cd path\to\tauri-carbon-starter\app\ui
+cd path\to\fullerene-tauri-starter\app\ui
 pnpm run build:tauri:windows-arm64
 ```
 

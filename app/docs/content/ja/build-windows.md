@@ -1,6 +1,6 @@
 # Windows ビルド環境セットアップ
 
-このガイドでは、WindowsでTauri Vue3 Appをビルドするための開発環境のセットアップ手順を説明します。
+このガイドでは、WindowsでFullerene Tauri Appをビルドするための開発環境のセットアップ手順を説明します。
 
 ## ビルド方法の選択
 
@@ -37,8 +37,8 @@ WindowsからDockerを使用してLinux向けパッケージ（.deb、.rpm）を
 3. **プロジェクトのクローン**
 
    ```powershell
-   git clone https://github.com/logue/tauri-carbon-starter.git
-   cd tauri-carbon-starter
+   git clone https://github.com/logue/fullerene-tauri-starter.git
+   cd fullerene-tauri-starter
    ```
 
 4. **Linuxパッケージのビルド**
@@ -91,20 +91,20 @@ WindowsからDockerを使用してLinux向けパッケージ（.deb、.rpm）を
 3. **プロジェクトのクローン**
 
    ```powershell
-   git clone https://github.com/logue/tauri-carbon-starter.git
-   cd tauri-carbon-starter
+   git clone https://github.com/logue/fullerene-tauri-starter.git
+   cd fullerene-tauri-starter
    ```
 
 4. **Dockerイメージのビルド**（初回のみ、30-60分程度かかります）
 
    ```powershell
-   docker build -f Dockerfile.windows-x64 -t tauri-vue3-windows-builder .
+   docker build -f Dockerfile.windows-x64 -t c60-tauri-windows-builder .
    ```
 
 5. **アプリケーションのビルド**
 
    ```powershell
-   docker run --rm -v ${PWD}:C:\workspace tauri-vue3-windows-builder
+   docker run --rm -v ${PWD}:C:\workspace c60-tauri-windows-builder
    ```
 
 6. **ビルド成果物の確認**
@@ -158,8 +158,8 @@ WindowsからDockerを使用してLinux向けパッケージ（.deb、.rpm）を
 1. GitHubからプロジェクトをクローンし、プロジェクトディレクトリに移動します：
 
    ```powershell
-   git clone https://github.com/logue/tauri-carbon-starter.git
-   cd tauri-carbon-starter
+   git clone https://github.com/logue/fullerene-tauri-starter.git
+   cd fullerene-tauri-starter
    ```
 
 ## 4. Visual Studio Community 2022のインストール
@@ -273,7 +273,7 @@ C/C++ライブラリを使う場合だけ必要です。`vcpkg/packages.txt` に
 必要なライブラリを `vcpkg/packages.txt` に1行に1つずつ書き、スクリプトを実行します：
 
 ```powershell
-cd tauri-carbon-starter\crates\app-core
+cd fullerene-tauri-starter\crates\app-core
 .\setup-vcpkg.ps1
 ```
 
@@ -350,7 +350,7 @@ $env:VCPKG_DEFAULT_TRIPLET="arm64-windows-static-release"
 その後、ビルドを実行します：
 
 ```powershell
-cd path\to\tauri-carbon-starter\app\ui
+cd path\to\fullerene-tauri-starter\app\ui
 pnpm run build:tauri:windows-arm64
 ```
 

@@ -1,4 +1,4 @@
-//! Tauri Vue3 App Library
+//! Fullerene Tauri App Library
 //!
 //! A modern desktop application built with Tauri v2 and Vue 3.
 
