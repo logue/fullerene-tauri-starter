@@ -30,11 +30,7 @@ define.doc({
   lang: 'en',
   locales: [
     { lang: 'en', label: 'English' },
-    { lang: 'fr', label: 'Français' },
-    { lang: 'ja', label: '日本語' },
-    { lang: 'ko', label: '한국어' },
-    { lang: 'zhHans', label: '简体中文' },
-    { lang: 'zhHant', label: '繁體中文' }
+    { lang: 'ja', label: '日本語' }
   ],
   route: {
     exclude: ['components/**'],
