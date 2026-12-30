@@ -155,7 +155,7 @@ Always keep versions synchronized across:
 **Issue**: App won't open on macOS
 
 - Ensure the app is properly signed and notarized
-- Check if Gatekeeper is blocking: `xattr -d com.apple.quarantine /Applications/Drop\ Compress\ Image.app`
+- Check if Gatekeeper is blocking: `xattr -d com.apple.quarantine /Applications/Fullerene\ Tauri\ App.app`
 
 ## Resources
 

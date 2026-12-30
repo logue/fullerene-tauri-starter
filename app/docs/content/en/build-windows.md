@@ -340,6 +340,15 @@ cd crates\app-core
 
 ### 3. Build for Arm64
 
+**Important:** Always set the following environment variables before building for Arm64:
+
+```powershell
+$env:VCPKGRS_TRIPLET="arm64-windows-static-release"
+$env:VCPKG_DEFAULT_TRIPLET="arm64-windows-static-release"
+```
+
+Then run the build:
+
 ```powershell
 cd path\to\fullerene-tauri-starter\app\ui
 pnpm run build:tauri:windows-arm64
@@ -353,6 +362,24 @@ cargo build --release --target aarch64-pc-windows-msvc
 cd ..\..
 pnpm tauri build --target aarch64-pc-windows-msvc
 ```
+
+**Troubleshooting:**
+
+If you get link errors:
+
+1. Clean the build cache completely:
+
+   ```powershell
+   cd crates\app-core
+   cargo clean
+   ```
+
+2. Set the environment variables, then build again:
+   ```powershell
+   $env:VCPKGRS_TRIPLET="arm64-windows-static-release"
+   $env:VCPKG_DEFAULT_TRIPLET="arm64-windows-static-release"
+   cargo build --release --target aarch64-pc-windows-msvc
+   ```
 
 ### Notes
 

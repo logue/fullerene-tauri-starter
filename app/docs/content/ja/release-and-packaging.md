@@ -6,6 +6,6 @@
 pnpm build:tauri
 ```
 
-## Linux ビルド
+## Linuxビルド
 
-`docker/` と `scripts/` の補助スクリプトを使って再現可能なビルドを行います。
+`docker/`と`scripts/`の補助スクリプトを使って再現可能なビルドを行います。

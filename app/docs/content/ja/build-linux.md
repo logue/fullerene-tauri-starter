@@ -10,7 +10,7 @@
 - ソフトウェアインストール用のsudo権限
 - ターミナルコマンドの基本的な知識
 
-## ステップ 1: システムパッケージの更新
+## ステップ1: システムパッケージの更新
 
 まず、システムパッケージを更新して最新バージョンであることを確認します：
 
@@ -19,7 +19,7 @@ sudo apt update
 sudo apt upgrade -y
 ```
 
-## ステップ 2: ビルド依存関係のインストール
+## ステップ2: ビルド依存関係のインストール
 
 Tauri開発に必要な基本的なビルドツールとライブラリをインストールします：
 
@@ -56,7 +56,7 @@ gcc --version
 
 GCCバージョン13.x以降が表示されます。
 
-## ステップ 3: Rustのインストール
+## ステップ3: Rustのインストール
 
 Fullerene Tauri AppはRustで構築されているため、Rustツールチェインをインストールする必要があります。
 
@@ -90,7 +90,7 @@ cargo --version
 
 `rustc`と`cargo`の両方でバージョン情報が表示されます。
 
-## ステップ 4: Node.jsのインストール
+## ステップ4: Node.jsのインストール
 
 Fullerene Tauri AppのフロントエンドはVue.jsで構築されており、Node.jsが必要です。
 
@@ -111,7 +111,7 @@ npm --version
 
 Node.jsバージョン22.x以降が表示されます。
 
-## ステップ 5: pnpmのインストール
+## ステップ5: pnpmのインストール
 
 Fullerene Tauri Appは、パフォーマンスとディスク効率を向上させるためにpnpmをパッケージマネージャーとして使用します。
 
@@ -127,9 +127,9 @@ npm install -g pnpm
 pnpm --version
 ```
 
-## ステップ 6: vcpkgのセットアップと依存関係のインストール
+## ステップ6: vcpkgのセットアップと依存関係のインストール
 
-C/C++ライブラリを使う場合だけ必要です。`vcpkg/packages.txt` に何も書かれていなければ、このステップは飛ばせます。
+C/C++ライブラリを使う場合だけ必要です。`vcpkg/packages.txt`に何も書かれていなければ、このステップは飛ばせます。
 
 ### vcpkg前提パッケージのインストール
 
@@ -156,7 +156,7 @@ source ~/.bashrc
 
 ### 依存関係のインストール
 
-必要なライブラリを `vcpkg/packages.txt` に1行に1つずつ書き、スクリプトを実行します：
+必要なライブラリを`vcpkg/packages.txt`に1行に1つずつ書き、スクリプトを実行します：
 
 ```bash
 cd ~/path/to/fullerene-tauri-starter/crates/app-core
@@ -165,7 +165,7 @@ cd ~/path/to/fullerene-tauri-starter/crates/app-core
 
 トリプレットは実行中の環境に合わせて選ばれます。別のものを使う場合は引数で指定します（例: `./setup-vcpkg.sh arm64-linux`）。
 
-ライブラリは `$VCPKG_ROOT/installed` に入ります。Rustからは [`vcpkg`](https://crates.io/crates/vcpkg) クレートを使う `*-sys` クレートや `build.rs` が参照します。ビルドするシェルで、スクリプトが最後に表示する環境変数を設定してください。
+ライブラリは`$VCPKG_ROOT/installed`に入ります。Rustからは[`vcpkg`](https://crates.io/crates/vcpkg)クレートを使う`*-sys`クレートや`build.rs`が参照します。ビルドするシェルで、スクリプトが最後に表示する環境変数を設定してください。
 
 ### インストール確認
 
@@ -174,7 +174,7 @@ cd "$VCPKG_ROOT"
 ./vcpkg list
 ```
 
-## ステップ 7: Fullerene Tauri Appのクローンとビルド
+## ステップ7: Fullerene Tauri Appのクローンとビルド
 
 これでFullerene Tauri Appをクローンしてビルドする準備が整いました。
 
@@ -217,7 +217,7 @@ pnpm build:tauri
 
 ビルドされたアプリケーションは`target/release/`にあります。
 
-## ステップ 8: 配布形式
+## ステップ8: 配布形式
 
 LinuxのTauriは複数の配布形式を生成できます：
 
@@ -231,7 +231,7 @@ pnpm build:tauri
 
 AppImageは`target/release/bundle/appimage/`にあります。
 
-### Debianパッケージ (.deb)
+### Debianパッケージ（.deb）
 
 Debian/Ubuntuベースのディストリビューション用：
 
@@ -247,7 +247,7 @@ pnpm build:tauri
 sudo dpkg -i target/release/bundle/deb/*.deb
 ```
 
-### RPMパッケージ (.rpm)
+### RPMパッケージ（.rpm）
 
 Red Hat/Fedoraベースのディストリビューション用には、追加ツールのインストールが必要です：
 

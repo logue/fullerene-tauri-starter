@@ -84,7 +84,7 @@ pwsh .\scripts\build-linux-docker.ps1 -Target x64 -IncludeAppImage
 INCLUDE_APPIMAGE=true bash scripts/build-linux-docker.sh x64
 ```
 
-An additional `appimage/` directory will be created with AppImage files.
+In addition to the above, AppImage files are generated in `target/.../bundle/appimage/`.
 
 > **Note**: AppImage builds require FUSE, which has limitations in Docker environments.
 
@@ -104,8 +104,6 @@ INCLUDE_APPIMAGE=false    # Include AppImage
 ### Performance Optimization
 
 #### For High-Performance Machines
-
-target/
 
 ```bash
 BUILD_CPUS=12
@@ -127,8 +125,8 @@ MAKEFLAGS=-j4
 
 1. Building Docker Image
    - Based on Rust + Debian Bookworm
-     rm -rf target/x86_64-unknown-linux-gnu
-     rm -rf target/aarch64-unknown-linux-gnu
+   - Installs the Tauri dependencies (WebKit2GTK, GTK3, etc.)
+   - Installs Node.js and pnpm
 
 2. Running Tauri Build in Docker Container
    - Mounts project directory

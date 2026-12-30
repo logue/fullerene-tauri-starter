@@ -1,4 +1,4 @@
-# Windows ビルド環境セットアップ
+# Windowsビルド環境セットアップ
 
 このガイドでは、WindowsでFullerene Tauri Appをビルドするための開発環境のセットアップ手順を説明します。
 
@@ -26,13 +26,13 @@ WindowsからDockerを使用してLinux向けパッケージ（.deb、.rpm）を
 
 ### 手順
 
-1. **Docker Desktop のインストール**
+1. **Docker Desktopのインストール**
 
    [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/)をダウンロードしてインストールします。
 
-2. **WSL 2 の有効化**
+2. **WSL 2の有効化**
 
-   Docker Desktop の設定で「Use WSL 2 based engine」を有効にします（推奨）。
+   Docker Desktopの設定で「Use WSL 2 based engine」を有効にします（推奨）。
 
 3. **プロジェクトのクローン**
 
@@ -80,7 +80,7 @@ WindowsからDockerを使用してLinux向けパッケージ（.deb、.rpm）を
 
 ### 手順
 
-1. **Docker Desktop のインストール**
+1. **Docker Desktopのインストール**
 
    [Docker Desktop](https://www.docker.com/products/docker-desktop)をダウンロードしてインストールします。
 
@@ -244,7 +244,7 @@ WindowsからDockerを使用してLinux向けパッケージ（.deb、.rpm）を
 
 ## 8. vcpkgのセットアップ
 
-C/C++ライブラリを使う場合だけ必要です。`vcpkg/packages.txt` に何も書かれていなければ、手順8と9は飛ばせます。
+C/C++ライブラリを使う場合だけ必要です。`vcpkg/packages.txt`に何も書かれていなければ、手順8と9は飛ばせます。
 
 1. vcpkgリポジトリをクローンします：
 
@@ -270,16 +270,16 @@ C/C++ライブラリを使う場合だけ必要です。`vcpkg/packages.txt` に
 
 ## 9. 依存ライブラリのインストール
 
-必要なライブラリを `vcpkg/packages.txt` に1行に1つずつ書き、スクリプトを実行します：
+必要なライブラリを`vcpkg/packages.txt`に1行に1つずつ書き、スクリプトを実行します：
 
 ```powershell
 cd fullerene-tauri-starter\crates\app-core
 .\setup-vcpkg.ps1
 ```
 
-トリプレットは `x64-windows-static-release` です。vcpkgのデフォルトトリプレットはデバッグ版も含み、Rustのリリースビルドでリンクエラーが発生するため、リリース版だけを作るトリプレットを `vcpkg/triplets/` に用意しています。
+トリプレットは`x64-windows-static-release`です。vcpkgのデフォルトトリプレットはデバッグ版も含み、Rustのリリースビルドでリンクエラーが発生するため、リリース版だけを作るトリプレットを`vcpkg/triplets/`に用意しています。
 
-スクリプトは、実行したPowerShellセッションに `VCPKG_ROOT` と `VCPKGRS_TRIPLET` を設定します。別のセッションでビルドする場合は、先に設定してください：
+スクリプトは、実行したPowerShellセッションに`VCPKG_ROOT`と`VCPKGRS_TRIPLET`を設定します。別のセッションでビルドする場合は、先に設定してください：
 
 ```powershell
 $env:VCPKGRS_TRIPLET = "x64-windows-static-release"

@@ -27,7 +27,7 @@ pnpm build:tauri
 
 - Windows: `target/release/bundle/msi/`
 - macOS: `target/release/bundle/dmg/`
-- Linux: `target/release/bundle/deb/` または `appimage/`
+- Linux: `target/release/bundle/deb/`または`appimage/`
 
 ### 2. Chocolateyパッケージの生成（Windows）
 
@@ -114,7 +114,7 @@ brew install {APP_NAME_KEBAB}
 
 ### GitHub Actionsによる自動公開
 
-`v*` タグを push すると `.github/workflows/release.yml` が Windows、macOS、Linux 用のインストーラーをビルドし、下書きの GitHub Release に添付します。Chocolatey と Homebrew のパッケージは、リリースを公開した後に上記の手順で生成して提出してください。
+`v*`タグをpushすると`.github/workflows/release.yml`がWindows、macOS、Linux用のインストーラーをビルドし、下書きのGitHub Releaseに添付します。ChocolateyとHomebrewのパッケージは、リリースを公開した後に上記の手順で生成して提出してください。
 
 ```bash
 git tag v{VERSION}
@@ -155,7 +155,7 @@ git push origin v{VERSION}
 **問題**：macOSでアプリが開かない
 
 - アプリが適切に署名され公証されていることを確認
-- Gatekeeperがブロックしているか確認：`xattr -d com.apple.quarantine /Applications/Tauri\ Vue3\ App.app`
+- Gatekeeperがブロックしているか確認：`xattr -d com.apple.quarantine /Applications/Fullerene\ Tauri\ App.app`
 
 ## リソース
 

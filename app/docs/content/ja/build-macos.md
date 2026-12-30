@@ -6,11 +6,11 @@
 
 開始する前に、以下が必要です：
 
-- macOS 10.15 (Catalina) 以降
+- macOS 10.15 (Catalina)以降
 - ソフトウェアインストール用の管理者権限
 - ターミナルコマンドの基本的な知識
 
-## ステップ 1: Xcode Command Line Toolsのインストール
+## ステップ1: Xcode Command Line Toolsのインストール
 
 まず、`clang`や`make`などの重要な開発ツールを提供するXcode Command Line Toolsをインストールします：
 
@@ -36,7 +36,7 @@ Target: arm64-apple-darwin23.0.0
 Thread model: posix
 ```
 
-## ステップ 2: Homebrewのインストール
+## ステップ2: Homebrewのインストール
 
 HomebrewはmacOS用のパッケージマネージャーで、開発ツールやライブラリのインストールを簡単にします。
 
@@ -65,7 +65,7 @@ Intel Macの場合、Homebrewは`/usr/local`にインストールされ、既に
 brew --version
 ```
 
-## ステップ 3: Rustのインストール
+## ステップ3: Rustのインストール
 
 Fullerene Tauri AppはRustで構築されているため、Rustツールチェインをインストールする必要があります。
 
@@ -92,7 +92,7 @@ cargo --version
 
 `rustc`と`cargo`の両方でバージョン情報が表示されます。
 
-## ステップ 4: Node.jsのインストール
+## ステップ4: Node.jsのインストール
 
 Fullerene Tauri AppのフロントエンドはVue.jsで構築されており、Node.jsが必要です。
 
@@ -109,7 +109,7 @@ node --version
 npm --version
 ```
 
-## ステップ 5: pnpmのインストール
+## ステップ5: pnpmのインストール
 
 Fullerene Tauri Appは、パフォーマンスとディスク効率を向上させるためにpnpmをパッケージマネージャーとして使用します。
 
@@ -125,9 +125,9 @@ brew install pnpm
 pnpm --version
 ```
 
-## ステップ 6: vcpkgのセットアップと依存関係のインストール
+## ステップ6: vcpkgのセットアップと依存関係のインストール
 
-C/C++ライブラリを使う場合だけ必要です。`vcpkg/packages.txt` に何も書かれていなければ、このステップは飛ばせます。
+C/C++ライブラリを使う場合だけ必要です。`vcpkg/packages.txt`に何も書かれていなければ、このステップは飛ばせます。
 
 ### vcpkgのインストール
 
@@ -147,7 +147,7 @@ source ~/.zshrc
 
 ### 依存関係のインストール
 
-必要なライブラリを `vcpkg/packages.txt` に1行に1つずつ書き、スクリプトを実行します：
+必要なライブラリを`vcpkg/packages.txt`に1行に1つずつ書き、スクリプトを実行します：
 
 ```bash
 cd ~/path/to/fullerene-tauri-starter/crates/app-core
@@ -156,7 +156,7 @@ cd ~/path/to/fullerene-tauri-starter/crates/app-core
 
 トリプレットは実行中の環境に合わせて選ばれます。別のものを使う場合は引数で指定します（例: `./setup-vcpkg.sh x64-osx`）。
 
-ライブラリは `$VCPKG_ROOT/installed` に入ります。Rustからは [`vcpkg`](https://crates.io/crates/vcpkg) クレートを使う `*-sys` クレートや `build.rs` が参照します。ビルドするシェルで、スクリプトが最後に表示する環境変数を設定してください。
+ライブラリは`$VCPKG_ROOT/installed`に入ります。Rustからは[`vcpkg`](https://crates.io/crates/vcpkg)クレートを使う`*-sys`クレートや`build.rs`が参照します。ビルドするシェルで、スクリプトが最後に表示する環境変数を設定してください。
 
 ### インストール確認
 
@@ -165,7 +165,7 @@ cd "$VCPKG_ROOT"
 ./vcpkg list
 ```
 
-## ステップ 7: Fullerene Tauri Appのクローンとビルド
+## ステップ7: Fullerene Tauri Appのクローンとビルド
 
 これでFullerene Tauri Appをクローンしてビルドする準備が整いました。
 
@@ -206,7 +206,7 @@ pnpm dev:tauri
 pnpm build:tauri
 ```
 
-## ステップ 8: プラットフォーム固有の考慮事項
+## ステップ8: プラットフォーム固有の考慮事項
 
 ### Apple Silicon (M1/M2/M3) Mac
 
@@ -318,7 +318,7 @@ Fullerene Tauri Appのビルドが成功したら：
 
 ## Intel Mac向けビルド
 
-Apple Silicon Mac (M1/M2/M3) からIntel Mac (x86_64) 向けにクロスコンパイルする場合の手順です。
+Apple Silicon Mac (M1/M2/M3)からIntel Mac (x86_64)向けにクロスコンパイルする場合の手順です。
 
 ### 方法1: Universal Binary（推奨）
 
