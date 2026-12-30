@@ -42,9 +42,9 @@
     "preview:docs": "pnpm --filter tauri-docs preview",
     "type-check": "pnpm --filter tauri-ui type-check",
     "tauri": "pnpm --filter tauri-ui tauri",
-    "skills:install": "pnpm dlx skills@1.11.0 install --frozen-lockfile",
-    "skills:check": "pnpm dlx skills@1.11.0 check",
-    "skills:update": "pnpm dlx skills@1.11.0 update -p",
+    "skills:install": "pnpm dlx skills@1.12.2 install --frozen-lockfile",
+    "skills:check": "pnpm dlx skills@1.12.2 check",
+    "skills:update": "pnpm dlx skills@1.12.2 update -p",
     "prepare": "rs hooks"
   },
   "devDependencies": {
