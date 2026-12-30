@@ -21,7 +21,8 @@ APP_NAME_KEBAB="${APP_NAME_KEBAB:-c60-tauri-app}"
 
 # ケバブケースからパスカルケースに変換（Rubyクラス名用）
 # 例: c60-tauri-app → C60TauriApp
-CLASS_NAME=$(echo "$APP_NAME_KEBAB" | sed -r 's/(^|-)([a-z0-9])/\U\2/g')
+# macOS標準のsedは\U（大文字変換）に対応していないため、awkを使う
+CLASS_NAME=$(echo "$APP_NAME_KEBAB" | awk -F- '{for(i=1;i<=NF;i++) printf "%s%s", toupper(substr($i,1,1)), substr($i,2)}')
 
 echo "=== Homebrew Formula Generation ==="
 echo "App Name: $APP_NAME_KEBAB"
