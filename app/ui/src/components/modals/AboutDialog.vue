@@ -29,12 +29,18 @@ const PROJECT_SITE =
     <cds-modal-body>
       <h2 class="app-name">{{ APP_NAME }}</h2>
       <p>
-        {{ t('version') }}
-        <var>{{ Meta.version }}</var>
+        <i18n-t keypath="version" scope="parent">
+          <template #version>
+            <var>{{ Meta.version }}</var>
+          </template>
+        </i18n-t>
         <br />
         <small>
-          {{ t('build') }}
-          <var>{{ Meta.date }}</var>
+          <i18n-t keypath="build" scope="parent">
+            <template #date>
+              <var>{{ Meta.date }}</var>
+            </template>
+          </i18n-t>
         </small>
       </p>
       <p>
@@ -54,16 +60,16 @@ const PROJECT_SITE =
 <i18n lang="yaml">
 en:
   about_title: About this application
-  build: 'Build:'
+  build: 'Build: {date}'
   close: Close
   ok: OK
-  version: Version
+  version: 'Version {version}'
 ja:
   about_title: このアプリケーションについて
-  build: 'ビルド日時:'
+  build: 'ビルド日時: {date}'
   close: 閉じる
   ok: OK
-  version: バージョン
+  version: 'バージョン{version}'
 </i18n>
 
 <style lang="scss" scoped>

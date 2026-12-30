@@ -40,7 +40,7 @@ const handleProcess = async () => {
     globalStore.setMessage(t('main.message.success'), 'success');
     void notification.success(t('main.message.success'));
   } catch (error) {
-    globalStore.setMessage(`${t('main.error.prefix')}: ${error}`, 'error');
+    globalStore.setMessage(t('main.error.failed', { reason: String(error) }), 'error');
   } finally {
     globalStore.setLoading(false);
   }
@@ -63,7 +63,7 @@ void loadVersion();
     <cds-tile class="wide">
       <h2>{{ t('main.title') }}</h2>
       <p v-if="appVersion" class="version">
-        {{ t('main.version') }}{{ t('main.separator') }}{{ appVersion }}
+        {{ t('main.version', { version: appVersion }) }}
       </p>
       <p>{{ t('main.description') }}</p>
 
@@ -109,8 +109,7 @@ void loadVersion();
 en:
   main:
     title: 'Sample Application'
-    version: 'Version'
-    separator: ': '
+    version: 'Version: {version}'
     description: 'This is a template application built with Tauri v2 and Vue 3. Replace this content with your own application logic.'
     input:
       label: 'Input Text'
@@ -122,7 +121,7 @@ en:
     message:
       success: 'Processed successfully'
     error:
-      prefix: 'Error'
+      failed: 'Error: {reason}'
       empty_input: 'Please enter some text'
     features:
       title: 'Features'
@@ -143,8 +142,7 @@ en:
 ja:
   main:
     title: 'サンプルアプリケーション'
-    separator: '： '
-    version: 'バージョン'
+    version: 'バージョン：{version}'
     description: 'これはTauri v2とVue 3で構築されたテンプレートアプリケーションです。このコンテンツを独自のアプリケーションロジックに置き換えてください。'
     input:
       label: '入力テキスト'
@@ -156,23 +154,23 @@ ja:
     message:
       success: '正常に処理されました'
     error:
-      prefix: 'エラー'
+      failed: 'エラー：{reason}'
       empty_input: 'テキストを入力してください'
     features:
       title: '機能'
       vue3: 'Vue 3 Composition API'
-      typescript: 'TypeScript サポート'
+      typescript: 'TypeScriptサポート'
       carbon: 'Carbon Design System'
-      pinia: 'Pinia 状態管理'
-      i18n: 'Vue I18n 多言語対応'
-      rstack: 'Rstack 高速ビルド'
+      pinia: 'Pinia状態管理'
+      i18n: 'Vue I18n多言語対応'
+      rstack: 'Rstack高速ビルド'
     quickstart:
       title: 'クイックスタート'
-      step1: '1. MainContent.vue をカスタマイズ'
-      step2: '2. command.rs に Tauri コマンドを追加'
-      step3: '3. ロジック用の composables を作成'
-      step4: '4. 状態管理用の store を追加'
-      step5: '5. i18n 翻訳を更新'
+      step1: '1. MainContent.vueをカスタマイズ'
+      step2: '2. command.rsにTauriコマンドを追加'
+      step3: '3. ロジック用のcomposablesを作成'
+      step4: '4. 状態管理用のstoreを追加'
+      step5: '5. i18n翻訳を更新'
 </i18n>
 
 <style lang="scss" scoped>

@@ -53,6 +53,21 @@ describe('MainContent', () => {
     expect(useGlobalStore().loading).toBe(false);
   });
 
+  it('shows the reason when the backend fails', async () => {
+    const wrapper = mountContent();
+    mockIPC(() => {
+      throw new Error('broken');
+    });
+    const input = wrapper.get('cds-textarea');
+    (input.element as HTMLTextAreaElement).value = 'hello';
+    await input.trigger('input');
+    await wrapper.get('cds-button').trigger('click');
+    await flushPromises();
+
+    expect(useGlobalStore().messageKind).toBe('error');
+    expect(useGlobalStore().message).toMatch(/^Error: .*broken/);
+  });
+
   it('reports an error without calling the backend when the input is empty', async () => {
     const wrapper = mountContent();
     await wrapper.get('cds-button').trigger('click');
