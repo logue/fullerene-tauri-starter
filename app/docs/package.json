@@ -9,6 +9,7 @@
     "preview": "rs doc preview"
   },
   "devDependencies": {
+    "@c60/rspress": "^0.4.0",
     "@rspress/core": "^2.2.1"
   }
 }

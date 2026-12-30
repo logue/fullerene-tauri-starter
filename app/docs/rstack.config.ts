@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 
+import { pluginFullerene } from '@c60/rspress';
 import { define } from 'rstack';
 import { loadEnv } from 'rstack/app';
 
@@ -9,7 +10,8 @@ const { parsed } = loadEnv({
 });
 
 /** Site title and top page title. */
-const title = parsed.DOCS_TITLE ?? parsed.PUBLIC_APP_NAME ?? 'Tauri App';
+const title =
+  parsed.DOCS_TITLE ?? parsed.PUBLIC_APP_NAME ?? 'Fullerene Tauri App';
 
 /**
  * Documentation site (Rspress).
@@ -34,6 +36,12 @@ define.doc({
     { lang: 'zhHans', label: '简体中文' },
     { lang: 'zhHant', label: '繁體中文' }
   ],
+  route: {
+    exclude: ['components/**'],
+    // Links to a translated page open that page, whatever the browser's language is.
+    localeRedirect: 'only-default-lang'
+  },
+  plugins: [pluginFullerene()],
   themeConfig: {
     socialLinks: parsed.PUBLIC_PROJECT_URL
       ? [
@@ -43,6 +51,10 @@ define.doc({
             content: parsed.PUBLIC_PROJECT_URL
           }
         ]
-      : []
+      : [],
+    footer: {
+      message:
+        '<p>&copy; 2026 by <a href="https://v.logue.dev">Logue</a>.<br />Licensed under the <a href="https://opensource.org/license/mit">MIT License</a>.</p>'
+    }
   }
 });
