@@ -27,8 +27,8 @@ const configStore = useConfigStore();
         <cds-menu-item
           v-for="lang in availableLocales"
           :key="lang"
-          :aria-checked="configStore.locale === lang"
           :label="t(lang)"
+          :aria-checked="configStore.locale === lang"
           @click="configStore.setLocale(lang)"
         />
       </cds-menu-item-radio-group>

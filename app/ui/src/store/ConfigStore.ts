@@ -8,17 +8,13 @@ const useConfigStore = defineStore(
   'config',
   () => {
     /** Dark Theme mode */
-    const theme: Ref<boolean> = ref(
-      window.matchMedia('(prefers-color-scheme: dark)').matches
-    );
+    const theme: Ref<boolean> = ref(window.matchMedia('(prefers-color-scheme: dark)').matches);
 
     /** Current locale, shared with vue-i18n. */
     const locale: Ref<string> = ref(i18n.global.locale.value);
 
     /** Carbon theme class for the root element. */
-    const themeClass = computed(() =>
-      theme.value ? 'cds--g100' : 'cds--white'
-    );
+    const themeClass = computed(() => (theme.value ? 'cds--g100' : 'cds--white'));
 
     watch(
       locale,

@@ -20,9 +20,7 @@ export function useLogger() {
         message: string;
         timestamp: string;
       };
-      console.log(
-        `[${logData.level.toUpperCase()}] ${logData.message} (${logData.timestamp})`
-      );
+      console.log(`[${logData.level.toUpperCase()}] ${logData.message} (${logData.timestamp})`);
 
       // Surface selected log levels to UI via toast state.
       if (logData.level === 'info') {

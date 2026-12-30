@@ -1,7 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia';
-import { nextTick } from 'vue';
-
 import { beforeEach, describe, expect, it } from 'rstack/test';
+import { nextTick } from 'vue';
 
 import { i18n } from '@/plugins/i18n';
 
@@ -16,16 +15,12 @@ describe('ConfigStore', () => {
     const store = useConfigStore();
     store.theme = false;
     await nextTick();
-    expect(document.documentElement.classList.contains('cds--white')).toBe(
-      true
-    );
+    expect(document.documentElement.classList.contains('cds--white')).toBe(true);
 
     store.toggleTheme();
     await nextTick();
     expect(document.documentElement.classList.contains('cds--g100')).toBe(true);
-    expect(document.documentElement.classList.contains('cds--white')).toBe(
-      false
-    );
+    expect(document.documentElement.classList.contains('cds--white')).toBe(false);
   });
 
   it('applies the locale to vue-i18n and the document', async () => {

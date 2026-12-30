@@ -37,7 +37,7 @@
     // Node modules
     "**/node_modules/**"
   ],
-  "printWidth": 80,
+  "printWidth": 100,
   "tabWidth": 2,
   "useTabs": false,
   "semi": true,
@@ -61,10 +61,14 @@
           "pinia",
           "pinia-*",
           "@vue/**",
-          "vite",
-          "vitest",
-          "vitest/**",
-          "@vitejs/**"
+          "@rsbuild/**",
+          "@rsdoctor/**",
+          "@rslint/**",
+          "@rslib/*",
+          "@rspack/**",
+          "@rstest/**",
+          "rstack",
+          "rstack/**"
         ]
       }
     ],

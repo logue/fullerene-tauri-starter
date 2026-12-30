@@ -12,15 +12,14 @@ const { t } = useI18n();
 
 const APP_NAME = import.meta.env.PUBLIC_APP_NAME || 'My App';
 const PROJECT_SITE =
-  import.meta.env.PUBLIC_PROJECT_URL ||
-  'https://github.com/yourname/your-app-name';
+  import.meta.env.PUBLIC_PROJECT_URL || 'https://github.com/yourname/your-app-name';
 </script>
 
 <template>
   <cds-modal
     size="xs"
-    :aria-label="t('about_title')"
     :open.prop="open"
+    :aria-label="t('about_title')"
     @cds-modal-closed="open = false"
   >
     <cds-modal-header>

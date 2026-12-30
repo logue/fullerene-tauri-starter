@@ -20,16 +20,16 @@ const hasMessage = computed(() => globalStore.message !== '');
 
 <template>
   <!-- The header stays dark in both themes. -->
-  <cds-header :aria-label="title" class="cds--g100">
+  <cds-header class="cds--g100" :aria-label="title">
     <h1 class="app-title">{{ title }}</h1>
     <app-bar-menu-component class="app-actions" />
     <cds-progress-bar
       v-if="globalStore.loading"
       class="app-progress"
+      :value.prop="globalStore.progress ?? undefined"
       hide-label
       size="small"
       :label="title"
-      :value.prop="globalStore.progress ?? undefined"
     />
   </cds-header>
 

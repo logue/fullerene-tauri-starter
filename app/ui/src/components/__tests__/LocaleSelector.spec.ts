@@ -1,6 +1,5 @@
 import { mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
-
 import { describe, expect, it } from 'rstack/test';
 
 import { i18n } from '@/plugins/i18n';
@@ -20,9 +19,7 @@ describe('LocaleSelector', () => {
 
     /** Checked state of each menu item. */
     const checked = () =>
-      wrapper
-        .findAll('cds-menu-item')
-        .map(item => item.attributes('aria-checked'));
+      wrapper.findAll('cds-menu-item').map(item => item.attributes('aria-checked'));
     expect(checked()).toEqual(['true', 'false']);
 
     await wrapper.findAll('cds-menu-item')[1]!.trigger('click');

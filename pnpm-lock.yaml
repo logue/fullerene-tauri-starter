@@ -190,6 +190,10 @@ snapshots:
 	"projects": {
 		".": {
 			"devDependencies": {
+				"annealer": {
+					"specifier": "^0.5.0",
+					"version": "0.5.0",
+				},
 				"npm-run-all2": {
 					"specifier": "^9.1.0",
 					"version": "9.1.0",
@@ -4681,6 +4685,15 @@ snapshots:
 			"hasBin": true,
 		},
 
+		"annealer@0.5.0": {
+			"integrity": "sha512-yyirRQGGg6s5LFaJUY8V/IpOTEkHGZq/mI8D/h1LsPiNXdVcpo5uTQ5fv3lFk/Le38ZehbcF1ODofq5SJS6xeA==",
+			"hasBin": true,
+			"dependencies": {
+				"commander": "15.1.0",
+				"ignore": "7.0.18",
+			},
+		},
+
 		"ansi-styles@4.3.0": {
 			"integrity": "sha512-zbB9rCJAT1rbjiVDb2hqKFHNYLxgtk8NURxZ3IZwD3F6NtxbXZQCnnSi1Lkx+IDohdPlFp222wVALIheZJQSEg==",
 			"engines": {"node": ">=8"},
@@ -4899,6 +4912,11 @@ snapshots:
 		"commander@14.0.3": {
 			"integrity": "sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==",
 			"engines": {"node": ">=20"},
+		},
+
+		"commander@15.1.0": {
+			"integrity": "sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==",
+			"engines": {"node": ">=22.12.0"},
 		},
 
 		"compute-scroll-into-view@3.2.2": {
@@ -5485,6 +5503,11 @@ snapshots:
 
 		"ieee754@1.2.1": {
 			"integrity": "sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==",
+		},
+
+		"ignore@7.0.18": {
+			"integrity": "sha512-bI/oTzsM5+A0ZoAToYlhqkGAsbmxf8P2umUxhZXW12h2OzBYmy5BqRITFzd7FIzbS7fK15X4t6JmyzXgzdel+g==",
+			"engines": {"node": ">= 4"},
 		},
 
 		"image-meta@0.2.2": {

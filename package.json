@@ -33,6 +33,7 @@
     "package:chocolatey": "pwsh ./scripts/build-chocolatey.ps1",
     "package:homebrew": "bash ./scripts/build-homebrew.sh",
     "lint": "run-s lint:*",
+    "lint:annealer": "anyl --write .",
     "lint:oxlint": "oxlint --fix",
     "lint:oxfmt": "oxfmt",
     "check": "oxlint && oxfmt --check",
@@ -48,6 +49,7 @@
     "prepare": "rs hooks"
   },
   "devDependencies": {
+    "annealer": "^0.5.0",
     "npm-run-all2": "^9.1.0",
     "oxfmt": "^0.85.0",
     "oxlint": "^1.100.0",

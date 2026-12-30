@@ -70,12 +70,7 @@ permissions:
   '@parcel/watcher':
     build: false
   '@rspress/core':
-    skills:
-      [
-        rspress-best-practices,
-        rspress-description-generator,
-        rspress-docs-generator
-      ]
+    skills: [rspress-best-practices, rspress-description-generator, rspress-docs-generator]
   esbuild:
     build: true
   rstack:

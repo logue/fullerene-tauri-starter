@@ -9,14 +9,7 @@ import { useNotification } from '@/composables/useNotification';
 import { useGlobalStore } from '@/store';
 
 /** Keys of `main.features` shown in the feature list. */
-const FEATURES = [
-  'vue3',
-  'typescript',
-  'carbon',
-  'pinia',
-  'i18n',
-  'rstack'
-] as const;
+const FEATURES = ['vue3', 'typescript', 'carbon', 'pinia', 'i18n', 'rstack'] as const;
 
 /** Keys of `main.quickstart` shown in the quick start list. */
 const STEPS = ['step1', 'step2', 'step3', 'step4', 'step5'] as const;
@@ -76,8 +69,8 @@ void loadVersion();
 
       <cds-textarea
         v-model="inputText"
-        :label="t('main.input.label')"
         :placeholder="t('main.input.placeholder')"
+        :label="t('main.input.label')"
         :rows.prop="4"
       />
       <cds-button @click="handleProcess">
@@ -85,10 +78,10 @@ void loadVersion();
         <cds-icon slot="icon" :icon.prop="Send16" />
       </cds-button>
       <cds-textarea
+        :value.prop="outputText"
         readonly
         :label="t('main.output.label')"
         :rows.prop="4"
-        :value.prop="outputText"
       />
     </cds-tile>
 

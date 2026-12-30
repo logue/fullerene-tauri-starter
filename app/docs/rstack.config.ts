@@ -1,8 +1,9 @@
 import { fileURLToPath } from 'node:url';
 
-import { pluginFullerene } from '@c60/rspress';
 import { define } from 'rstack';
 import { loadEnv } from 'rstack/app';
+
+import { pluginFullerene } from '@c60/rspress';
 
 /** Values shared with the app through the root .env file. */
 const { parsed } = loadEnv({
@@ -10,8 +11,7 @@ const { parsed } = loadEnv({
 });
 
 /** Site title and top page title. */
-const title =
-  parsed.DOCS_TITLE ?? parsed.PUBLIC_APP_NAME ?? 'Fullerene Tauri App';
+const title = parsed.DOCS_TITLE ?? parsed.PUBLIC_APP_NAME ?? 'Fullerene Tauri App';
 
 /**
  * Documentation site (Rspress).

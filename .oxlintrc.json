@@ -113,10 +113,7 @@
         // Enable @ts-ignore etc.
         "typescript/ban-ts-comment": "off",
         // Left-hand side style
-        "typescript/consistent-generic-constructors": [
-          "error",
-          "type-annotation"
-        ],
+        "typescript/consistent-generic-constructors": ["error", "type-annotation"],
         // Fix for pinia
         "typescript/explicit-function-return-type": "off",
         // Fix for import.meta.env

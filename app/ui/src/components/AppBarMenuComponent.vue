@@ -26,10 +26,7 @@ const settingsOpen = ref(false);
 <template>
   <div class="actions">
     <!-- About -->
-    <cds-header-global-action
-      :tooltip-text="t('about')"
-      @click="aboutOpen = true"
-    >
+    <cds-header-global-action :tooltip-text="t('about')" @click="aboutOpen = true">
       <cds-icon slot="icon" :icon.prop="Information20" :size.prop="20" />
     </cds-header-global-action>
     <!-- Locale Menu -->
@@ -39,11 +36,7 @@ const settingsOpen = ref(false);
       :tooltip-text="t('toggle_dark_mode_btn')"
       @click="configStore.toggleTheme()"
     >
-      <cds-icon
-        slot="icon"
-        :icon.prop="configStore.theme ? Light20 : Asleep20"
-        :size.prop="20"
-      />
+      <cds-icon slot="icon" :icon.prop="configStore.theme ? Light20 : Asleep20" :size.prop="20" />
     </cds-header-global-action>
     <!-- Settings -->
     <cds-header-global-action
