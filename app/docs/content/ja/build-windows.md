@@ -98,7 +98,7 @@ WindowsからDockerを使用してLinux向けパッケージ（.deb、.rpm）を
 4. **Dockerイメージのビルド**（初回のみ、30-60分程度かかります）
 
    ```powershell
-   docker build -f Dockerfile.windows-x64 -t c60-tauri-windows-builder .
+   docker build -f docker/Dockerfile.windows-x64 -t c60-tauri-windows-builder .
    ```
 
 5. **アプリケーションのビルド**

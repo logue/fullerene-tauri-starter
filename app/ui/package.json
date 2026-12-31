@@ -17,8 +17,6 @@
     "build:tauri:mac-x64": "pnpm run sync:env && cd ../.. && tauri build --config crates/app-core/tauri.conf.json --target x86_64-apple-darwin",
     "build:tauri:windows-x64": "pnpm run sync:env && cd ../.. && tauri build --config crates/app-core/tauri.conf.json --target x86_64-pc-windows-msvc",
     "build:tauri:windows-arm64": "pnpm run sync:env && cd ../.. && tauri build --config crates/app-core/tauri.conf.json --target aarch64-pc-windows-msvc",
-    "build:tauri:windows-docker-x64": "node -e \"require('child_process').execSync(process.platform === 'win32' ? 'pwsh ..\\\\..\\\\scripts\\\\build-linux-docker.ps1 -Target x64' : 'bash ../../scripts/build-linux-docker.sh x64', {stdio: 'inherit'})\"",
-    "build:tauri:windows-docker-arm64": "node -e \"require('child_process').execSync(process.platform === 'win32' ? 'pwsh ..\\\\..\\\\scripts\\\\build-linux-docker.ps1 -Target arm64' : 'bash ../../scripts/build-linux-docker.sh arm64', {stdio: 'inherit'})\"",
     "build:tauri:linux-x64": "cd ../.. && tauri build --config crates/app-core/tauri.conf.json --target x86_64-unknown-linux-gnu",
     "build:tauri:linux-arm64": "cd ../.. && tauri build --config crates/app-core/tauri.conf.json --target aarch64-unknown-linux-gnu",
     "build:tauri:linux-docker-x64": "node -e \"require('child_process').execSync(process.platform === 'win32' ? 'pwsh ..\\\\..\\\\scripts\\\\build-linux-docker.ps1 -Target x64' : 'bash ../../scripts/build-linux-docker.sh x64', {stdio: 'inherit'})\"",
