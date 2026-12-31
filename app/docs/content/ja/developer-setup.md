@@ -17,3 +17,17 @@ pnpm install
 ```bash
 pnpm dev:tauri
 ```
+
+## チェック
+
+`.github/workflows/ci.yml`は、プルリクエストごとに次のコマンドを実行します。Windows、Linux、macOSでのアプリのビルドも行います。
+
+```bash
+pnpm run check
+pnpm run type-check
+pnpm run test
+pnpm run build:docs
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+```
