@@ -6,7 +6,7 @@ This guide walks you through setting up the development environment and building
 
 Before you begin, make sure you have:
 
-- macOS 10.15 (Catalina) or later
+- macOS 11 (Big Sur) or later
 - Administrator privileges for installing software
 - Basic familiarity with Terminal commands
 

@@ -114,7 +114,7 @@ brew install {APP_NAME_KEBAB}
 
 ### GitHub Actionsによる自動公開
 
-`v*`タグをpushすると`.github/workflows/release.yml`がWindows、macOS、Linux用のインストーラーをビルドし、下書きのGitHub Releaseに添付します。ChocolateyとHomebrewのパッケージは、リリースを公開した後に上記の手順で生成して提出してください。
+`v*`タグをpushすると`.github/workflows/release.yml`がWindows、macOS、Linux用のインストーラーをビルドし、下書きのGitHub Releaseに添付します。手順の全体は[リリースとパッケージング](./release-and-packaging.md)を参照してください。ChocolateyとHomebrewのパッケージは、リリースを公開した後に上記の手順で生成して提出してください。
 
 ```bash
 git tag v{VERSION}
@@ -123,11 +123,12 @@ git push origin v{VERSION}
 
 ## バージョン管理
 
-常に以下のバージョンを同期させてください：
+`app.env`の`VERSION`を変更し、`pnpm --filter tauri-ui sync:env`と`cargo check`を実行してください。バージョンは次のファイルに反映されます。
 
-- `package.json` → `version`
+- `app/ui/package.json` → `version`
 - `crates/app-core/tauri.conf.json` → `version`
 - `crates/app-core/Cargo.toml` → `version`
+- `Cargo.lock`（`cargo check`が更新します。更新しないと、`--locked`を付けたコマンドが失敗します）
 
 ## トラブルシューティング
 
@@ -154,11 +155,12 @@ git push origin v{VERSION}
 
 **問題**：macOSでアプリが開かない
 
-- アプリが適切に署名され公証されていることを確認
+- 初期設定では簡易署名（`tauri.conf.json`の`signingIdentity`）だけなので、初めて開くときに警告が表示されます。システム設定の**プライバシーとセキュリティ**で**このまま開く**を選択
+- 警告を避けるには、Appleの証明書でアプリに署名し、公証を受ける
 - Gatekeeperがブロックしているか確認：`xattr -d com.apple.quarantine /Applications/Fullerene\ Tauri\ App.app`
 
 ## リソース
 
 - [Chocolatey Package Creation](https://docs.chocolatey.org/en-us/create/create-packages)
 - [Homebrew Formula Cookbook](https://docs.brew.sh/Formula-Cookbook)
-- [Tauri Bundling](https://tauri.app/v1/guides/building/)
+- [Tauri Bundling](https://v2.tauri.app/distribute/)

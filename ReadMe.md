@@ -143,18 +143,11 @@ The build scripts automatically generate package files from `app.env`:
 
 ### 3. Synchronize Version Numbers
 
-After changing `VERSION` in `app.env`, run the version sync script to update all configuration files:
-
-**Windows (PowerShell):**
-
-```powershell
-.\scripts\update-version.ps1
-```
-
-**macOS/Linux (Bash):**
+After changing `VERSION` in `app.env`, run this to update all configuration files. It also copies the name, identifier and descriptions:
 
 ```bash
-./scripts/update-version.sh
+pnpm --filter tauri-ui sync:env
+cargo check    # Updates Cargo.lock
 ```
 
 This will automatically update:
