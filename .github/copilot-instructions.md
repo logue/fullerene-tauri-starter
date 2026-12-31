@@ -64,7 +64,7 @@ npx skills add https://github.com/harlan-zw/vue-ecosystem-skills --skill vue-i18
 
 ### Version & Config — `app.env` is the Source of Truth
 
-All app metadata (name, version, URLs, author) lives in [app.env](app.env). When changing the version, run `scripts/sync-version.sh` (or `scripts/update-version.ps1`) — this syncs to `Cargo.toml`, `package.json`, and `tauri.conf.json`. **Never edit those files directly.**
+All app metadata (name, version, URLs, author) lives in [app.env](app.env). When changing the version, run `pnpm --filter tauri-ui sync:env` — this syncs to `Cargo.toml`, `package.json`, and `tauri.conf.json`. **Never edit those files directly.**
 
 ### Rust Backend
 
