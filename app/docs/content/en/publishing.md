@@ -114,7 +114,7 @@ brew install {APP_NAME_KEBAB}
 
 ### Automated Publishing via GitHub Actions
 
-Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the installers for Windows, macOS and Linux and attaches them to a draft GitHub Release. Generate and submit the Chocolatey and Homebrew packages with the steps above after publishing the release.
+Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds the installers for Windows, macOS and Linux and attaches them to a draft GitHub Release. See [Release and Packaging](./release-and-packaging.md) for all steps. Generate and submit the Chocolatey and Homebrew packages with the steps above after publishing the release.
 
 ```bash
 git tag v{VERSION}
@@ -123,11 +123,12 @@ git push origin v{VERSION}
 
 ## Version Management
 
-Always keep versions synchronized across:
+Set `VERSION` in `app.env`, then run `pnpm --filter tauri-ui sync:env` and `cargo check`. The version is copied to:
 
-- `package.json` → `version`
+- `app/ui/package.json` → `version`
 - `crates/app-core/tauri.conf.json` → `version`
 - `crates/app-core/Cargo.toml` → `version`
+- `Cargo.lock` (by `cargo check`; without it, commands with `--locked` fail)
 
 ## Troubleshooting
 
@@ -154,11 +155,12 @@ Always keep versions synchronized across:
 
 **Issue**: App won't open on macOS
 
-- Ensure the app is properly signed and notarized
+- By default, the app only has an ad-hoc signature (`signingIdentity` in `tauri.conf.json`), so macOS warns you the first time. Open **Privacy & Security** in System Settings, and select **Open Anyway**
+- To avoid the warning, sign and notarize the app with a certificate from Apple
 - Check if Gatekeeper is blocking: `xattr -d com.apple.quarantine /Applications/Fullerene\ Tauri\ App.app`
 
 ## Resources
 
 - [Chocolatey Package Creation](https://docs.chocolatey.org/en-us/create/create-packages)
 - [Homebrew Formula Cookbook](https://docs.brew.sh/Formula-Cookbook)
-- [Tauri Bundling](https://tauri.app/v1/guides/building/)
+- [Tauri Bundling](https://v2.tauri.app/distribute/)
