@@ -98,7 +98,7 @@ You can build Linux packages (.deb, .rpm) from Windows using Docker.
 4. **Build Docker Image** (first time only, takes 30-60 minutes)
 
    ```powershell
-   docker build -f Dockerfile.windows-x64 -t c60-tauri-windows-builder .
+   docker build -f docker/Dockerfile.windows-x64 -t c60-tauri-windows-builder .
    ```
 
 5. **Build the Application**
