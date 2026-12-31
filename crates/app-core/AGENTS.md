@@ -14,5 +14,6 @@ Load the `tauri-v2` and `rust-best-practices` skills before changing code here.
 - Command signatures return `Result<T, String>`.
 - Log with `send_log_with_handle` / `LogLevel` (re-exported from `src/lib.rs`); no `println!`.
 - Date/time: `jiff` (1.x, e.g. `jiff::ZonedDateTime`); do not add `chrono`.
+- `tauri-plugin-mcp-bridge` lets the `tauri` MCP server take screenshots of the running app and operate it (`dev:tauri` first, then `driver_session` with host `127.0.0.1`). Keep it debug-only and bound to `127.0.0.1`, and leave `withGlobalTauri` off.
 - Keep modules private; re-export only intentional APIs from `lib.rs`.
 - Do not edit the version in `Cargo.toml` by hand (it is synced from `app.env`).
