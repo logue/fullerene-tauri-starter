@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    # The default branch. Change it here and in docs.yml if yours has another name.
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Checks whose result does not depend on the operating system.
+  frontend:
+    name: Frontend and docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # The pnpm version comes from `packageManager` in package.json.
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm run check
+
+      - run: pnpm run type-check
+        if: ${{ !cancelled() }}
+
+      - run: pnpm run test
+        if: ${{ !cancelled() }}
+
+      - run: pnpm run build:docs
+        if: ${{ !cancelled() }}
+
+  format:
+    name: Rust format
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - run: cargo fmt --all --check
+
+  rust:
+    name: Rust and app (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # The same systems as in release.yml.
+        platform: [macos-latest, ubuntu-22.04, windows-latest]
+    runs-on: ${{ matrix.platform }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: swatinem/rust-cache@v2
+
+      - name: Install system libraries (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+
+      # These do nothing while vcpkg/packages.txt lists no libraries.
+      - name: Install vcpkg libraries (macOS, Ubuntu)
+        if: runner.os != 'Windows'
+        run: ./crates/app-core/setup-vcpkg.sh
+
+      - name: Install vcpkg libraries (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./crates/app-core/setup-vcpkg.ps1
+
+      - run: pnpm install --frozen-lockfile
+
+      # The Tauri crate refers to the built screen.
+      - run: pnpm --filter tauri-ui build-only
+
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - run: cargo test --workspace --locked
+        if: ${{ !cancelled() }}
+
+      # A debug build without an installer shows that the app builds and links.
+      - run: pnpm run build:tauri --debug --no-bundle
+        if: ${{ !cancelled() }}
